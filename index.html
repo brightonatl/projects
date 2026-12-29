@@ -1,563 +1,675 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brighton Project Portal - ATL Student Dashboard</title>
-    
-    <!-- Beautiful Inline SVG Favicon (Gamepad inside Material Primary Blue Rounded Square) -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230B57D0'/%3E%3Csvg x='20' y='20' width='60' height='60' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='6' y1='12' x2='10' y2='12'/%3E%3Cline x1='8' y1='10' x2='8' y2='14'/%3E%3Cline x1='15' y1='13' x2='15.01' y2='13'/%3E%3Cline x1='18' y1='11' x2='18.01' y2='11'/%3E%3Crect x='2' y='6' width='20' height='12' rx='2'/%3E%3C/svg%3E%3C/svg%3E">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Roboto', 'sans-serif'],
-                        display: ['Montserrat', 'sans-serif'],
-                    },
-                    colors: {
-                        mdPrimary: '#0B57D0',
-                        mdPrimaryContainer: '#D3E3FD',
-                        mdOnPrimaryContainer: '#041E49',
-                        mdSecondary: '#DB4437',
-                        mdSecondaryContainer: '#FAD2CF',
-                        mdOnSecondaryContainer: '#3B0804',
-                        mdBackground: '#F0F4F9',
-                        mdSurface: '#FFFFFF',
-                        mdSurfaceVariant: '#E1E2EC',
-                        mdOnSurface: '#1F1F1F',
-                        mdOnSurfaceVariant: '#44474F',
-                        mdTertiary: '#FACC15',
-                    },
-                    boxShadow: {
-                        'md3-1': '0px 1px 3px 1px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.30)',
-                        'md3-2': '0px 2px 6px 2px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.30)',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body { background-color: #F0F4F9; }
-    </style>
+<meta charset="UTF-8">
+<!--
+  ############################################################
+  #                                                          #
+  #   CHANGE DATES AND LINKS HERE  (nothing else to edit)    #
+  #                                                          #
+  ############################################################
+
+  HOW TO CHANGE A DATE
+  Write it as  YEAR-MONTH-DAY  inside the quotes.
+  Example: 5 August 2027 is written 2027-08-05.
+  Always use two digits for the month and the day (09, not 9).
+  The deadline ends at 11:59 pm India time on that day.
+  The countdown and the date shown on the page update by themselves.
+-->
+<script>
+var PORTAL = {
+
+  /* >>> CHANGE DATE: MINOR PROJECT DEADLINE <<< */
+  minorDate: "2026-09-04",
+
+  /* >>> CHANGE DATE: MAJOR PROJECT DEADLINE <<< */
+  majorDate: "2027-01-15",
+
+  /* >>> CHANGE LINK: Google Form for "Submit Minor Project" <<< */
+  minorForm: "https://forms.gle/HEARuai8QR7AovJc6",
+
+  /* >>> CHANGE LINK: slide template file (.pptx) <<< */
+  slideTemplate: "https://ik.imagekit.io/brightonRobotics/Minor%20Project%20Template.pptx"
+
+};
+</script>
+<!-- ################  END OF THE PART YOU CAN CHANGE  ################ -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Brighton Project Portal | ATL Brighton International School, Raipur</title>
+<meta name="description" content="Guidelines, deadlines, marks and submission for Minor and Major robotics projects at Brighton International School, Raipur.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#070B14">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://brightonproject.netlify.app/">
+<meta property="og:title" content="Brighton Project Portal">
+<meta property="og:description" content="Guidelines, deadlines and submission for Minor and Major projects at the Brighton Robotics Lab.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D3FE0'/%3E%3Crect x='14' y='22' width='36' height='28' rx='8' fill='white'/%3E%3Ccircle cx='25' cy='36' r='4.5' fill='%231D3FE0'/%3E%3Ccircle cx='39' cy='36' r='4.5' fill='%231D3FE0'/%3E%3Cpath d='M32 22v-8' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='12' r='4' fill='%23CFFB2D'/%3E%3C/svg%3E">
+<!-- Apply saved theme before first paint (no flash) -->
+<script>
+(function () {
+  var dark = true;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'light') dark = false;
+    else if (t === 'dark') dark = true;
+    else if (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) dark = false;
+  } catch (e) {}
+  document.documentElement.classList.toggle('dark', dark);
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   Brighton Project Portal — same design system as the main site
+   Light = warm paper. Dark = lab at night. Same structure.
+   ========================================================= */
+:root{
+  --bg:#F5F2EB; --bg-2:#ECE7DB; --surface:#FFFFFF; --surface-2:#F1EDE3;
+  --ink:#0B1220; --ink-2:#38415A; --ink-3:#586177;
+  --line:rgba(11,18,32,.13); --line-2:rgba(11,18,32,.26);
+  --dot:rgba(11,18,32,.11);
+  --accent:#1D3FE0; --accent-fill:#1D3FE0; --accent-on:#FFFFFF; --accent-soft:rgba(29,63,224,.09);
+  --red:#C2261B; --red-fill:#D92B1E; --red-soft:rgba(217,43,30,.09);
+  --green:#0F7A48; --green-soft:rgba(15,122,72,.11);
+  --purple:#6535DB; --purple-soft:rgba(101,53,219,.10);
+  --gold:#F5B301; --gold-ink:#7A5800; --silver:#A4ADBE; --silver-ink:#475068; --bronze:#CD7F32; --bronze-ink:#86490F;
+  --volt:#CFFB2D; --volt-ink:#0B1220;
+  --band:#1D3FE0;
+  --shadow:0 1px 0 rgba(11,18,32,.04),0 18px 36px -22px rgba(11,18,32,.35);
+  --shadow-up:0 1px 0 rgba(11,18,32,.04),0 26px 44px -22px rgba(11,18,32,.42);
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:16px; --r-lg:26px; --hh:68px; --wrap:1180px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+html.dark{
+  --bg:#070B14; --bg-2:#0B1120; --surface:#0E1526; --surface-2:#141D33;
+  --ink:#EEF1F8; --ink-2:#AEB7CB; --ink-3:#8791A8;
+  --line:rgba(255,255,255,.11); --line-2:rgba(255,255,255,.24);
+  --dot:rgba(255,255,255,.075);
+  --accent:#8CA0FF; --accent-fill:#3556F4; --accent-on:#FFFFFF; --accent-soft:rgba(140,160,255,.13);
+  --red:#FF7C70; --red-fill:#E5372B; --red-soft:rgba(255,124,112,.12);
+  --green:#4ADE9A; --green-soft:rgba(74,222,154,.12);
+  --purple:#B7A2FF; --purple-soft:rgba(183,162,255,.14);
+  --gold-ink:#FFD25A; --silver-ink:#C6CDDC; --bronze-ink:#EBA562;
+  --band:#2742D8;
+  --shadow:0 1px 0 rgba(255,255,255,.03),0 22px 40px -24px rgba(0,0,0,.9);
+  --shadow-up:0 1px 0 rgba(255,255,255,.04),0 30px 50px -24px rgba(0,0,0,.95);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 16px)}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;transition:background-color .3s,color .3s}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(var(--dot) 1.1px,transparent 1.3px);background-size:26px 26px;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 75%);mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+::selection{background:var(--volt);color:var(--volt-ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-200px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600}
+.skip:focus{top:12px}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(18px,4vw,36px)}
+.i{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- type ---------- */
+.kicker{display:inline-flex;align-items:center;gap:10px;font:600 .75rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.kicker::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+.title{font:800 clamp(2.1rem,5.2vw,3.6rem)/1.02 var(--f-display);letter-spacing:-.03em;text-wrap:balance}
+.h3{font:700 clamp(1.3rem,2.4vw,1.7rem)/1.15 var(--f-display);letter-spacing:-.02em}
+.lede{font-size:clamp(1.02rem,1.6vw,1.2rem);color:var(--ink-2);max-width:62ch;text-wrap:pretty}
+.mono{font-family:var(--f-mono)}
+
+/* ---------- controls ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 .95rem/1 var(--f-body);border:1.5px solid transparent;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-color .2s,border-color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn--primary{background:var(--accent-fill);color:var(--accent-on);box-shadow:0 12px 24px -12px var(--accent-fill)}
+.btn--primary:hover{box-shadow:0 16px 28px -12px var(--accent-fill)}
+.btn--ghost{border-color:var(--line-2);background:transparent}
+.btn--ghost:hover{border-color:var(--ink);background:var(--surface)}
+.btn--ink{background:var(--ink);color:var(--bg)}
+.btn--red{background:var(--red-fill);color:#fff;box-shadow:0 12px 24px -12px var(--red-fill)}
+.btn--wa{background:#1FA855;color:#fff;box-shadow:0 12px 24px -12px #1FA855}
+.btn--white{background:#fff;color:#0B1220}
+.btn--sm{min-height:40px;padding:0 18px;font-size:.88rem}
+.btn[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);font:600 .68rem/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line)}
+.chip--accent{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.chip--red{background:var(--red-soft);color:var(--red);border-color:transparent}
+.chip--green{background:var(--green-soft);color:var(--green);border-color:transparent}
+.chip--purple{background:var(--purple-soft);color:var(--purple);border-color:transparent}
+.live{display:inline-flex;align-items:center;gap:8px;font:600 .7rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--volt);box-shadow:0 0 0 3px color-mix(in srgb,var(--volt) 30%,transparent),0 0 12px var(--volt);animation:blink 2.4s ease-in-out infinite}
+html:not(.dark) .live::before{background:#7BC000;box-shadow:0 0 0 3px rgba(123,192,0,.22)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+a.card:hover,.card.lift:hover{transform:translateY(-4px);border-color:var(--line-2);box-shadow:var(--shadow-up)}
+.ico-tile{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--accent-soft);color:var(--accent);font-size:1.5rem}
+.ico-tile--red{background:var(--red-soft);color:var(--red)}
+.ico-tile--green{background:var(--green-soft);color:var(--green)}
+.ico-tile--purple{background:var(--purple-soft);color:var(--purple)}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:50;height:var(--hh);background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid var(--line)}
+.top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font:800 1.18rem/1 var(--f-display);letter-spacing:-.025em}
+.brand__mark{width:36px;height:36px;flex:none}
+.brand b{font-weight:800;color:var(--accent)}
+.nav{display:none;align-items:center;gap:2px}
+.nav a{position:relative;padding:9px 14px;border-radius:999px;font-weight:600;font-size:.92rem;color:var(--ink-2);transition:color .2s,background-color .2s}
+.nav a:hover{color:var(--ink);background:var(--surface-2)}
+.nav a[aria-current="page"]{color:var(--ink);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}
+.nav a[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--volt);box-shadow:0 0 8px var(--volt)}
+html:not(.dark) .nav a[aria-current="page"]::after{background:var(--accent);box-shadow:none}
+.top__tools{display:flex;align-items:center;gap:8px}
+.icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);transition:background-color .2s,transform .2s,border-color .2s;font-size:1.15rem}
+.icon-btn:hover{border-color:var(--line-2);transform:translateY(-1px)}
+.menu-btn{display:grid}
+.sheet{position:fixed;inset:var(--hh) 0 0 0;z-index:49;background:var(--bg);padding:20px clamp(18px,4vw,36px) 40px;overflow-y:auto;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s var(--ease),visibility .25s}
+.sheet.is-open{opacity:1;transform:none;visibility:visible}
+.sheet a{display:flex;align-items:center;justify-content:space-between;padding:18px 4px;border-bottom:1px solid var(--line);font:700 1.5rem/1.1 var(--f-display);letter-spacing:-.02em}
+.sheet a[aria-current="page"]{color:var(--accent)}
+.sheet a .i{color:var(--ink-3)}
+@media (min-width:980px){.nav{display:flex}.menu-btn,.sheet{display:none}}
+
+/* ---------- pages ---------- */
+main{flex:1}
+.page{display:none}
+.page.is-active{display:block;animation:rise .55s var(--ease) both}
+.page-head{padding-block:clamp(40px,7vw,84px) clamp(24px,4vw,44px);display:grid;gap:18px}
+.section{padding-block:clamp(40px,7vw,88px)}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+.sec-head{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+.sec-head h2,.sec-head h3{font:700 clamp(1.35rem,2.6vw,1.8rem)/1.1 var(--f-display);letter-spacing:-.02em;white-space:nowrap}
+.sec-head::after{content:"";flex:1;height:1px;background:var(--line);min-width:20px}
+.sec-head .live,.sec-head .chip{order:3}
+.sec-head::after{order:2}
+
+/* ---------- home: hero ---------- */
+.hero{position:relative;padding-block:clamp(36px,6vw,76px) clamp(48px,7vw,96px);overflow:hidden}
+.hero__traces{position:absolute;inset:0;z-index:-1;opacity:.9;pointer-events:none;-webkit-mask-image:radial-gradient(70% 80% at 80% 30%,#000,transparent 75%);mask-image:radial-gradient(70% 80% at 80% 30%,#000,transparent 75%)}
+.hero__traces path{fill:none;stroke:var(--line-2);stroke-width:1.3}
+.hero__traces .pulse{stroke:var(--accent);stroke-width:2;stroke-dasharray:60 900;animation:trace 7s linear infinite}
+.hero__traces .pulse.b{animation-delay:-2.4s;stroke:var(--red-fill)}
+.hero__traces .pulse.c{animation-delay:-4.6s}
+.hero__traces circle{fill:var(--bg);stroke:var(--line-2);stroke-width:1.3}
+.hero__grid{display:grid;gap:clamp(36px,5vw,64px);align-items:center}
+.hero__copy{display:grid;gap:26px;justify-items:start}
+.hero h1{font:800 clamp(3.1rem,9.2vw,6.7rem)/.92 var(--f-display);letter-spacing:-.045em}
+.hero h1 .hl{display:inline-block;background:var(--volt);color:var(--volt-ink);padding:0 .14em .04em;margin-left:-.02em;border-radius:.14em;transform:rotate(-2deg);box-shadow:0 .12em 0 rgba(11,18,32,.18)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font:600 .78rem/1.2 var(--f-body);color:var(--ink-2)}
+.eyebrow .live{font-size:0}
+@media (min-width:980px){.hero__grid{grid-template-columns:1.12fr .88fr}}
+
+/* live board card (hero) */
+.board{position:relative;padding:22px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-up);transform:rotate(1.2deg);transition:transform .4s var(--ease)}
+.board:hover{transform:rotate(0)}
+.board::before{content:"";position:absolute;inset:8px;border-radius:calc(var(--r-lg) - 8px);border:1px dashed var(--line);pointer-events:none}
+.board__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;position:relative}
+.board__title{font:700 1.05rem/1 var(--f-display);letter-spacing:-.01em}
+.board__rows{display:grid;gap:4px;position:relative}
+.mini{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;padding:12px 10px;border-radius:12px}
+.mini:nth-child(1){background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.mini__rank{font:800 1.7rem/1 var(--f-display);letter-spacing:-.04em;text-align:center}
+.mini:nth-child(1) .mini__rank{color:var(--gold-ink)}
+.mini:nth-child(2) .mini__rank{color:var(--silver-ink)}
+.mini:nth-child(3) .mini__rank{color:var(--bronze-ink)}
+.mini__name{font-weight:700;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini__meta{font-size:.78rem;color:var(--ink-3);margin-top:2px}
+.mini__pts{font:600 1.35rem/1 var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
+.mini__pts small{display:block;font-size:.6rem;letter-spacing:.14em;color:var(--ink-3);margin-top:3px}
+.board__foot{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);position:relative;display:flex;justify-content:space-between;align-items:center;font-size:.9rem;font-weight:600}
+.board__foot a{display:inline-flex;align-items:center;gap:6px;color:var(--accent)}
+.board__foot a:hover .i{transform:translateX(3px)}
+.board__foot .i{transition:transform .2s}
+
+.foot{margin-top:clamp(40px,7vw,96px);border-top:1px solid var(--line);background:var(--surface);padding-block:clamp(32px,5vw,56px) 28px}
+.foot__grid{display:grid;gap:32px}
+.foot p{color:var(--ink-3);font-size:.92rem;max-width:42ch;margin-top:12px}
+.foot h4{font:600 .72rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px}
+.foot ul{display:grid;gap:9px}
+.foot li a{font-weight:600;font-size:.95rem;color:var(--ink-2)}
+.foot li a:hover{color:var(--accent)}
+.foot__base{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font:400 .74rem/1.6 var(--f-mono);color:var(--ink-3)}
+.toast{position:fixed;z-index:60;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:min(340px,calc(100% - 32px));padding:18px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line-2);box-shadow:var(--shadow-up);transform:translateY(24px);opacity:0;visibility:hidden;transition:transform .5s var(--ease),opacity .4s,visibility .4s}
+.toast.is-on{transform:none;opacity:1;visibility:visible}
+.toast__row{display:flex;gap:12px;align-items:flex-start}
+.toast__ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#1FA855;color:#fff;flex:none}
+.toast h4{font:700 .98rem/1.2 var(--f-display)}
+.toast p{font-size:.85rem;color:var(--ink-2);margin-top:4px;line-height:1.45}
+.toast__x{position:absolute;top:8px;right:8px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;color:var(--ink-3)}
+.toast__x:hover{background:var(--surface-2)}
+.toast__act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.is-in{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:.45}}
+@keyframes trace{to{stroke-dashoffset:-960}}
+
+/* ---------- portal ---------- */
+[hidden]{display:none!important}
+@media (min-width:1000px){:root{--wrap:max(1000px,86vw)}html{font-size:max(100%,.86vw)}.wrap{padding-inline:24px}}
+@media (max-width:360px){.btn{white-space:normal;padding-inline:18px;text-align:center}}
+.nav a{padding-inline:12px}
+.top__submit{display:none}
+@media (min-width:620px){.top__submit{display:inline-flex}}
+@media (min-width:980px) and (max-width:1280px){.nav a{padding-inline:7px;font-size:.86rem}.top__submit{padding-inline:14px}}
+.hero h1{font-size:clamp(3.4rem,10vw,7rem)}
+.hero h1 .hl{margin-top:.08em}
+.section{scroll-margin-top:0}
+.pick{scroll-margin-top:10px}
+@media (min-width:820px){.foot__grid{grid-template-columns:1.4fr 1fr 1fr}}
+.alt{background:color-mix(in srgb,var(--surface) 55%,transparent);border-block:1px solid var(--line)}
+.btn--xl{min-height:58px;padding:0 30px;font-size:1.1rem;font-weight:700}
+.btn--red.btn--xl{box-shadow:0 0 0 5px color-mix(in srgb,var(--red-fill) 18%,transparent),0 18px 30px -14px var(--red-fill)}
+.hint{margin-top:-10px;font-size:.95rem;color:var(--ink-3)}
+.sheet a.sheet__cta{justify-content:center;border:0;color:#fff;font:700 1.15rem/1 var(--f-body);letter-spacing:0;margin-bottom:14px}.sheet a.sheet__cta .i{color:#fff}
+.dock{display:none}
+@media (max-width:619px){.hero__cta{width:100%}.hero__cta .btn{width:100%}.lead>.btn--xl{width:100%}
+  .dock{display:block;position:fixed;inset:auto 0 0 0;z-index:40;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .3s var(--ease),visibility .3s}
+  .dock.is-on{transform:none;visibility:visible}.dock .btn{width:100%;min-height:52px}
+  .foot{padding-bottom:86px!important}.toast{bottom:92px!important}}
+/* phase switch */
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+.seg button{min-height:46px;padding:0 18px;border-radius:999px;font:700 1rem/1.1 var(--f-body);color:var(--ink-2);transition:background-color .2s,color .2s}
+.seg small{font:600 .72rem var(--f-mono);opacity:.8;margin-left:5px;white-space:nowrap}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--accent-fill);color:var(--accent-on)}
+/* colour code: Minor = red, Major = blue */
+.seg [data-phase="minor"][aria-pressed="true"]{background:var(--red-fill);color:#fff}
+.pick{display:grid;gap:14px;margin-bottom:clamp(20px,2.4vw,30px)}
+@media (min-width:760px){.pick{grid-template-columns:1fr 1fr;gap:20px}}
+.pick__c{--c:var(--accent-fill);display:grid;grid-template-columns:auto 1fr auto;gap:14px 18px;align-items:center;text-align:left;padding:clamp(16px,2vw,26px);border-radius:var(--r-lg);background:var(--surface);border:2px solid var(--line-2);transition:background-color .25s,border-color .25s,color .25s}
+.pick__c--minor{--c:var(--red-fill)}
+.pick__c:hover{border-color:var(--c)}
+.pick__n{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:var(--c);color:#fff;font:700 1.5rem/1 var(--f-mono)}
+.pick__b b{display:block;font:800 clamp(1.35rem,2.4vw,2rem)/1.1 var(--f-display);letter-spacing:-.03em}
+.pick__b span{color:var(--ink-2)}
+.pick__m{display:grid;justify-items:center;font-size:.85rem;color:var(--ink-2)}.pick__m b{font:800 2rem/1 var(--f-display);letter-spacing:-.04em;color:var(--ink)}
+.pick__d{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:center;padding-top:13px;border-top:1px solid var(--line);font-weight:600}
+.pick__d em,.submit__d em{font-style:normal;font-size:.88rem;font-weight:700;padding:4px 11px;border-radius:99px;background:var(--volt);color:#0B1220;white-space:nowrap}
+.pick__d em.past{background:var(--surface-2);color:var(--ink-2)}
+.pick__c[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.pick__c[aria-pressed="true"] :is(.pick__b span,.pick__m,.pick__m b){color:#fff}
+.pick__c[aria-pressed="true"] .pick__n{background:#fff;color:#0B1220}
+.pick__c[aria-pressed="true"] .pick__d{border-color:rgba(255,255,255,.35)}
+.pick__c[aria-pressed="true"] em.past,.submit__d em.past{background:rgba(0,0,0,.28);color:#fff}
+html.dark :is(.pick__c--minor[aria-pressed="true"],.submit){background:#C52A1F}
+html.dark .pick__c--minor[aria-pressed="true"]{border-color:#C52A1F}
+.submit{display:grid;gap:22px;align-items:center;padding:clamp(24px,3vw,40px);border-radius:var(--r-lg);background:var(--red-fill);color:#fff}
+.submit h3{font:800 clamp(1.7rem,3vw,2.5rem)/1.05 var(--f-display);letter-spacing:-.03em;margin-bottom:10px}
+.submit__d{margin-top:10px}.submit__d em{margin-left:6px}
+@media (min-width:860px){.submit{grid-template-columns:1fr auto}}
+/* countdown */
+.board{padding:clamp(20px,2.4vw,30px)}
+.due{position:relative;display:grid;gap:4px;margin:22px 0 18px;color:var(--ink-2)}
+.due b{font:800 clamp(1.7rem,3vw,2.3rem)/1.05 var(--f-display);letter-spacing:-.03em;color:var(--ink)}
+.count{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.count div{display:grid;justify-items:center;gap:6px;padding:16px 4px 13px;border-radius:14px;background:var(--surface-2)}
+.count b{font:600 clamp(1.7rem,3.6vw,2.6rem)/1 var(--f-mono);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.count div:first-child{background:var(--volt);color:var(--volt-ink)}
+.count span{font-size:.82rem;color:var(--ink-2)}.count div:first-child span{color:inherit}
+.over{position:relative;padding:18px;border-radius:14px;background:var(--red-soft);color:var(--ink);font-weight:600}
+/* guide */
+.panel{--p:var(--accent-fill);display:grid;gap:clamp(28px,4vw,48px);padding:clamp(18px,3vw,44px);border-radius:var(--r-lg);border:2px solid var(--p);background:color-mix(in srgb,var(--p) 5%,var(--bg))}
+.panel>*,.two>*{min-width:0}
+.panel--minor{--p:var(--red-fill)}.panel--minor .lead .kicker{color:var(--red)}.panel--minor .note{background:var(--red-soft)}.panel--minor .steps span{background:var(--red-fill);color:#fff}
+.two{display:grid;gap:clamp(24px,4vw,56px);align-items:start}
+@media (min-width:900px){.two{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.two--even{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.6vw,36px)}.panel .two--even{align-items:stretch}}
+.lead{display:grid;gap:20px;justify-items:start}
+.pad{padding:clamp(22px,2.8vw,36px)}
+.note{padding:14px 18px;border-radius:14px;background:var(--accent-soft);color:var(--ink-2)}.note b{color:var(--ink)}
+.steps{display:grid;gap:14px;width:100%}
+.steps li{display:flex;gap:14px;align-items:flex-start;color:var(--ink-2)}
+.steps b{color:var(--ink)}
+.steps span,.must li::before{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:600 .85rem/1 var(--f-mono)}
+.steps p{padding-top:2px}
+.ch{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.must{counter-reset:m;display:grid}
+.must li{counter-increment:m;display:flex;gap:14px;align-items:center;padding:13px 0;border-top:1px solid var(--line);font-weight:600}
+.must li::before{content:counter(m);background:var(--accent-soft);color:var(--accent)}
+.score__top{display:flex;justify-content:space-between;align-items:end;gap:14px}
+.score__top>b{font:800 3.4rem/.85 var(--f-display);letter-spacing:-.05em;display:flex;align-items:baseline;gap:7px}
+.score__top small{font:600 .95rem var(--f-body);letter-spacing:0;color:var(--ink-3)}
+.score__bar{display:flex;gap:4px;height:14px;margin:22px 0 8px}
+.score__bar i{border-radius:5px;background:var(--accent-fill)}
+.score__bar i:nth-child(2){background:var(--red-fill)}.score__bar i:nth-child(3){background:var(--gold)}.score__bar i:nth-child(4){background:#12905A}
+.score li{display:flex;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.score li:first-child{border-top:0}
+.score__m{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font:700 1.35rem/1 var(--f-mono);background:var(--accent-fill);color:#fff}
+.score li:nth-child(2) .score__m{background:var(--red-fill)}.score li:nth-child(3) .score__m{background:var(--gold);color:#0B1220}.score li:nth-child(4) .score__m{background:#12905A}
+.score li b{display:block;line-height:1.25;font-size:1.06rem}.score li small{font-size:.92rem;color:var(--ink-3)}
+.band{position:relative;overflow:hidden;border-radius:var(--r-lg);background:var(--band);color:#fff;padding:clamp(24px,3.4vw,44px)}
+.band .kicker{color:var(--volt)}
+.band h2,.band h3{font:800 clamp(1.9rem,3.6vw,3rem)/1 var(--f-display);letter-spacing:-.035em;margin:14px 0 12px}
+.band p{color:rgba(255,255,255,.88);max-width:56ch}
+.tpl{display:grid;align-content:center;gap:0}.tpl h3{font-size:clamp(1.7rem,2.8vw,2.3rem)}.tpl>div{margin-top:22px}
+.rule1{display:grid;gap:24px;align-items:center}
+@media (min-width:900px){.rule1{grid-template-columns:1fr auto}}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-weight:700;font-size:1.05rem}
+.flow span{padding:12px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.5)}
+.flow .on{background:var(--volt);color:var(--volt-ink);border-color:transparent}
+.facts{display:grid;gap:18px;width:100%}
+.facts li{display:flex;gap:16px;align-items:flex-start;color:var(--ink-2)}.facts b{display:block;color:var(--ink);font-size:1.06rem}
+/* themes */
+.intro{display:grid;gap:16px;margin-bottom:clamp(26px,3.4vw,44px)}
+.themes{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+@media (min-width:1000px){.themes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.theme{padding:24px;display:grid;gap:14px;align-content:start}
+.theme h3{font:700 1.45rem/1.15 var(--f-display);letter-spacing:-.02em}
+.theme li{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid var(--line);color:var(--ink-2);font-weight:550}
+.theme li a{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;font-weight:700;color:var(--accent);padding-block:3px}
+.theme li a:hover{text-decoration:underline}
+.ico-tile--gold{background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--gold-ink)}
+.ico-tile--orange{background:color-mix(in srgb,#E8590C 14%,transparent);color:#B8430A}html.dark .ico-tile--orange{color:#FFA36B}
+/* journey */
+.path{display:grid;gap:26px}
+.path li{position:relative;padding-left:64px}
+.path span{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--accent-fill);color:#fff;font:700 1.1rem/1 var(--f-mono);z-index:1}
+.path li:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:-26px;width:2px;background:var(--line-2)}
+.path h3{font:700 1.3rem/1.2 var(--f-display);letter-spacing:-.02em;margin-bottom:5px}.path p{color:var(--ink-2);max-width:42ch}
+@media (min-width:900px){.path{grid-template-columns:repeat(4,1fr);gap:28px}.path li{padding:66px 0 0}.path li:not(:last-child)::before{left:44px;right:-28px;top:21px;bottom:auto;width:auto;height:2px}}
+/* checklist + faq */
+.prog{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;color:var(--ink-2)}.prog b{font:700 1.5rem var(--f-mono);color:var(--ink)}
+.bar{height:12px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--accent-fill);transition:width .35s var(--ease)}
+.checks label{display:flex;gap:16px;align-items:flex-start;padding:15px 0;border-top:1px solid var(--line);cursor:pointer;color:var(--ink-3);line-height:1.45}
+.checks b{display:block;color:var(--ink);font-size:1.05rem}
+.checks input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--accent-fill)}
+.saved{font-size:.88rem;color:var(--ink-3);padding-top:14px;border-top:1px solid var(--line)}
+.faqs{display:grid;gap:12px}
+.faqs summary{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:19px 22px;font-weight:700;font-size:1.05rem;line-height:1.35;cursor:pointer;list-style:none;border-radius:var(--r)}
+.faqs summary::-webkit-details-marker{display:none}
+.faqs summary::after{content:"";flex:none;width:10px;height:10px;border:solid var(--accent);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s}
+.faqs [open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.faqs p{padding:0 22px 20px;color:var(--ink-2);max-width:66ch}
+@media (max-width:420px){.seg button{padding:0 8px;display:grid;justify-items:center;align-content:center;min-height:54px}.seg small{margin:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
-<body class="text-mdOnSurface font-sans antialiased pb-16">
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.24M12 12v9m4-5-4-4-4 4"/></symbol><symbol id="i-wa" viewBox="0 0 24 24"><path style="fill:currentColor;stroke:none" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 1.905 6.467L.18 23.834l5.518-1.446A11.95 11.95 0 0 0 11.944 24 12 12 0 0 0 24 12 12 12 0 0 0 11.944 0zM12 21.9A9.95 9.95 0 0 1 6.8 20.4l-.36-.21-3.66.96.98-3.56-.23-.37A9.9 9.9 0 0 1 2.1 12a9.9 9.9 0 0 1 9.9-9.9 9.9 9.9 0 0 1 9.9 9.9 9.9 9.9 0 0 1-9.9 9.9zm5.4-7.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3 0-.46.15-.61.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.08-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.12 3.23 5.12 4.53 2.12.92 2.87 1 3.92.83 1.17-.18 2.37-.97 2.7-1.9.32-.93.32-1.73.22-1.9-.1-.17-.37-.27-.67-.42z"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0z"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10ZM2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.200 3-5.500A5.500 5.500 0 0 0 16.500 3c-1.800 0-3 .5-4.500 2-1.500-1.500-2.700-2-4.500-2A5.500 5.500 0 0 0 2 8.500c0 2.300 1.500 4 3 5.500l7 7ZM3.200 12H9l1-2 2 5 2-7 1.500 4h5.300"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10ZM12 8v4M12 16h.01"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.900M16 3.100a4 4 0 0 1 0 7.800"/><circle cx="9" cy="7" r="4"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="m21 8-9-5-9 5v8l9 5 9-5ZM3 8l9 5 9-5M12 13v8"/></symbol></defs></svg>
 
-    <header class="bg-mdSurface sticky top-0 z-50 shadow-md3-1 transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 lg:h-20 gap-4">
-                <div class="flex items-center space-x-3.5">
-                    <div class="bg-mdPrimary text-white p-3 rounded-2xl shadow-md3-1 flex items-center justify-center">
-                        <i data-lucide="gamepad-2" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <h1 class="font-display text-lg sm:text-xl font-extrabold tracking-tight text-mdPrimary">Brighton Project Portal</h1>
-                        <p class="text-[10px] sm:text-xs font-bold text-mdOnSurfaceVariant tracking-widest uppercase flex items-center gap-1.5 mt-0.5">
-                            <span class="inline-block w-1.5 h-1.5 rounded-full bg-mdSecondary animate-pulse"></span>
-                            Tinker • Code • Create
-                        </p>
-                    </div>
-                </div>
+<header class="top">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Brighton Projects, top of page"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1D3FE0"/><rect x="14" y="22" width="36" height="28" rx="8" fill="#fff"/><circle cx="25" cy="36" r="4.5" fill="#1D3FE0"/><circle cx="39" cy="36" r="4.5" fill="#1D3FE0"/><path d="M32 22v-8" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="12" r="4" fill="#CFFB2D"/></svg><span>Brighton <b>Projects</b></span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#minor">Minor Project</a><a href="#major">Major Project</a><a href="#themes">Themes</a><a href="#journey">Journey</a><a href="#checklist">Checklist</a><a href="#faq">FAQs</a>
+    </nav>
+    <div class="top__tools">
+      <a class="btn btn--red btn--sm top__submit" href="https://forms.gle/HEARuai8QR7AovJc6" data-form target="_blank" rel="noopener noreferrer">Submit Minor Project <svg class="i" aria-hidden="true"><use href="#i-upload"/></svg></a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch theme"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-label="Mobile">
+  <a class="btn btn--red btn--xl sheet__cta" href="https://forms.gle/HEARuai8QR7AovJc6" data-form target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg> Submit Minor Project</a>
+  <a href="#minor">Minor Project <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#major">Major Project <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#themes">Themes <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#journey">Journey <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#checklist">Checklist <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#faq">FAQs <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="https://atlbrighton.netlify.app" target="_blank" rel="noopener noreferrer">Main website <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+</nav>
 
-                <div class="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto">
-                    <div class="bg-[#E9EEF6] p-1.5 rounded-full flex items-center relative w-full sm:w-auto">
-                        <button onclick="switchTab('minor')" id="tab-btn-minor" class="flex-1 sm:flex-initial py-2.5 px-5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center space-x-2 bg-mdPrimary text-white shadow-md3-1">
-                            <i data-lucide="file-edit" class="w-4 h-4"></i><span>Minor Project (15M)</span>
-                        </button>
-                        <button onclick="switchTab('major')" id="tab-btn-major" class="flex-1 sm:flex-initial py-2.5 px-5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center space-x-2 text-mdOnSurfaceVariant hover:bg-[#D3E3FD]/50">
-                            <i data-lucide="rocket" class="w-4 h-4 text-mdSecondary"></i><span>Major Project (20M)</span>
-                        </button>
-                    </div>
-                    <a href="https://forms.gle/HEARuai8QR7AovJc6" target="_blank" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-wider bg-mdSecondary hover:bg-red-600 text-white shadow-md3-1 hover:shadow-md3-2 transition-all">
-                        <i data-lucide="upload-cloud" class="w-4 h-4"></i><span>Submit Minor Project</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </header>
+<main id="main">
+<section class="hero" id="top">
+  <svg class="hero__traces" viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+      <path d="M1200 120H980l-50 50H700l-50 50H420"/>
+      <path d="M1200 300h-160l-40 40v180l-40 40H640"/>
+      <path d="M1200 480h-100l-40-40H900l-40-40H760V300"/>
+      <path d="M300 0v120l40 40h180M0 560h220l40 40h220"/>
+      <circle cx="420" cy="220" r="6"/><circle cx="640" cy="560" r="6"/><circle cx="760" cy="300" r="6"/><circle cx="520" cy="160" r="6"/><circle cx="480" cy="600" r="6"/>
+      <path class="pulse a" d="M1200 120H980l-50 50H700l-50 50H420"/>
+      <path class="pulse b" d="M1200 300h-160l-40 40v180l-40 40H640"/>
+      <path class="pulse c" d="M1200 480h-100l-40-40H900l-40-40H760V300"/>
+    </svg>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <span class="eyebrow"><span class="live" aria-hidden="true"></span>ATL Brighton · Student Project Portal</span>
+      <h1>Pitch it.<br><span class="hl">Build it.</span></h1>
+      <p class="lede">Welcome, young creators! Find the guidelines, deadlines and marks for your Minor and Major projects, and submit your work here.</p>
+      <div class="hero__cta">
+        <a class="btn btn--red btn--xl" href="https://forms.gle/HEARuai8QR7AovJc6" data-form target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg> Submit Minor Project</a>
+        <a class="btn btn--ghost btn--xl" id="ctaMain" href="#major">Major Project guide <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="hint">The submit button opens a Google Form. Have your PPT, PDF or Word file ready.</p>
+    </div>
+    <aside class="board" aria-label="Project deadlines">
+      <div class="seg" role="group" aria-label="Choose a project"><button type="button" data-phase="minor">Minor <small>15 marks</small></button><button type="button" data-phase="major">Major <small>20 marks</small></button></div>
+      <p class="due"><span id="dueLabel">Major Project deadline</span><b id="dueDate">9 January 2027</b></p>
+      <div class="count" id="count" role="timer" aria-live="off"><div><b id="cd">00</b><span>days</span></div><div><b id="ch">00</b><span>hours</span></div><div><b id="cm">00</b><span>mins</span></div><div><b id="cs">00</b><span>secs</span></div></div>
+      <p class="over" id="over" hidden>This deadline has passed. Speak to your Robotics Teacher if you have not submitted yet.</p>
+    </aside>
+  </div>
+</section>
 
-    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
-        
-        <div id="hero-banner" class="bg-mdPrimaryContainer text-mdOnPrimaryContainer rounded-[32px] p-6 sm:p-10 shadow-md3-1 mb-10 relative overflow-hidden border border-white/20 transition-all duration-300">
-            <div class="absolute -right-20 -top-20 w-80 h-80 bg-mdPrimary/5 rounded-full pointer-events-none"></div>
-            <div class="absolute -right-10 -bottom-20 w-64 h-64 bg-mdSecondary/5 rounded-full pointer-events-none"></div>
-            
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative z-10">
-                <div class="max-w-2xl">
-                    <div class="flex flex-wrap gap-3 mb-5">
-                        <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold bg-[#FFFFFF] text-mdPrimary shadow-sm">
-                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-mdTertiary fill-mdTertiary"></i>Brighton Lab Space
-                        </span>
-                        <span id="hero-deadline-badge" class="inline-flex items-center gap-2.5 px-6 py-2 rounded-2xl text-sm sm:text-base font-black bg-mdSecondary text-white shadow-md3-2 border border-white/40 animate-pulse">
-                            <i data-lucide="alarm-clock" class="w-4 h-4 text-white"></i>
-                            <span id="badge-deadline-text">Minor Deadline: 4th Sept 2026</span>
-                        </span>
-                    </div>
-                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#041E49] mb-4 leading-tight">
-                        Welcome, <span id="hero-title" class="text-mdPrimary">Young Creators!</span> 🚀
-                    </h2>
-                    <p id="hero-description" class="text-sm sm:text-base text-mdOnSurfaceVariant font-medium leading-relaxed">
-                        Welcome to your official school ATL Tinkering Lab repository portal! Explore guidelines, track milestones, and submit your entries. We are looking forward to seeing your amazing inventions come to life!
-                    </p>
-                    
-                    <div class="mt-6 flex flex-wrap gap-4">
-                        <a href="https://atlbrighton.netlify.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-bold bg-white text-[#041E49] border border-white/40 shadow-sm hover:shadow-md3-1 hover:-translate-y-0.5 transition-all w-max">
-                            <i data-lucide="globe" class="w-4.5 h-4.5 text-mdPrimary"></i> Visit Main ATL Website
-                        </a>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-3xl p-6 shadow-md3-2 border border-[#E1E2EC] min-w-[280px] lg:min-w-[320px]">
-                    <span id="countdown-title" class="text-xs font-bold text-mdPrimary uppercase tracking-widest block mb-4 text-center">⏳ Minor Submission Countdown</span>
-                    <div class="grid grid-cols-4 gap-2.5 text-center">
-                        <div class="bg-mdBackground rounded-2xl p-3 border border-slate-100"><span id="days" class="block text-2xl font-black text-mdPrimary">00</span><span class="block text-[8px] uppercase tracking-wider font-bold text-[#44474F] mt-1">Days</span></div>
-                        <div class="bg-mdBackground rounded-2xl p-2.5 border border-slate-100"><span id="hours" class="block text-2xl font-black text-mdPrimary">00</span><span class="block text-[8px] uppercase tracking-wider font-bold text-[#44474F] mt-0.5">Hours</span></div>
-                        <div class="bg-mdBackground rounded-2xl p-2.5 border border-slate-100"><span id="minutes" class="block text-xl sm:text-2xl font-black text-mdPrimary">00</span><span class="block text-[8px] uppercase tracking-wider font-bold text-[#44474F] mt-0.5">Mins</span></div>
-                        <div class="bg-mdBackground rounded-2xl p-2.5 border border-slate-100"><span id="seconds" class="block text-xl sm:text-2xl font-black text-mdSecondary">00</span><span class="block text-[8px] uppercase tracking-wider font-bold text-[#44474F] mt-0.5">Secs</span></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="mb-14">
-            <div class="text-center mb-8">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black bg-mdPrimaryContainer text-mdPrimary uppercase tracking-widest mb-3">
-                    <i data-lucide="target" class="w-3.5 h-3.5"></i>Core Domains
-                </span>
-                <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-[#041E49] mb-3">Select Your Innovation Theme 💡</h3>
-                <p class="text-sm text-mdOnSurfaceVariant max-w-2xl mx-auto font-medium leading-relaxed">
-                    Your Minor and Major projects must tackle a real-world problem. Choose one of these official challenge areas to focus your research and build your prototype around. Hover over a theme for project ideas!
-                </p>
-            </div>
-
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
-                <div class="bg-white rounded-[28px] shadow-sm hover:shadow-md3-1 border border-[#E1E2EC] hover:border-mdPrimary/50 transition-all duration-300 group flex flex-col items-center text-center cursor-default relative overflow-hidden min-h-[160px]">
-                    <div class="absolute inset-0 flex flex-col items-center justify-center transition-all duration-300 group-hover:opacity-0 group-hover:-translate-y-4 p-4">
-                        <div class="w-14 h-14 rounded-2xl bg-[#E8F0FE] text-[#1A73E8] flex items-center justify-center mb-3 shadow-sm"><i data-lucide="globe-2" class="w-7 h-7"></i></div>
-                        <h4 class="font-display font-extrabold text-sm text-mdOnSurface leading-tight">SDG Goals</h4>
-                    </div>
-                    <div class="absolute inset-0 bg-[#E8F0FE] flex flex-col items-center justify-center p-4 opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 z-10">
-                        <h5 class="font-display font-black text-[10px] uppercase tracking-wider text-[#1A73E8] mb-2 flex items-center gap-1"><i data-lucide="lightbulb" class="w-3 h-3"></i> Idea Sparks</h5>
-                        <ul class="text-xs text-[#041E49] space-y-1 font-semibold text-left"><li>• Clean Water Filter</li><li>• Smart Waste Bin</li><li>• Eco Solar Lamp</li></ul>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-[28px] shadow-sm hover:shadow-md3-1 border border-[#E1E2EC] hover:border-purple-400 transition-all duration-300 group flex flex-col items-center text-center cursor-default relative overflow-hidden min-h-[160px]">
-                    <div class="absolute inset-0 flex flex-col items-center justify-center transition-all duration-300 group-hover:opacity-0 group-hover:-translate-y-4 p-4">
-                        <div class="w-14 h-14 rounded-2xl bg-[#F3E8FD] text-[#9333EA] flex items-center justify-center mb-3 shadow-sm"><i data-lucide="bot" class="w-7 h-7"></i></div>
-                        <h4 class="font-display font-extrabold text-sm text-mdOnSurface leading-tight">Robotics, AI & ML</h4>
-                    </div>
-                    <div class="absolute inset-0 bg-[#F3E8FD] flex flex-col items-center justify-center p-4 opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 z-10">
-                        <h5 class="font-display font-black text-[10px] uppercase tracking-wider text-[#9333EA] mb-2 flex items-center gap-1"><i data-lucide="lightbulb" class="w-3 h-3"></i> Idea Sparks</h5>
-                        <ul class="text-xs text-[#3B0764] space-y-1 font-semibold text-left"><li>• Voice-Controlled Bot</li><li>• Gesture Robotic Arm</li><li>• Smart Object Sorter</li></ul>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-[28px] shadow-sm hover:shadow-md3-1 border border-[#E1E2EC] hover:border-green-400 transition-all duration-300 group flex flex-col items-center text-center cursor-default relative overflow-hidden min-h-[160px]">
-                    <div class="absolute inset-0 flex flex-col items-center justify-center transition-all duration-300 group-hover:opacity-0 group-hover:-translate-y-4 p-4">
-                        <div class="w-14 h-14 rounded-2xl bg-[#E6F4EA] text-[#137333] flex items-center justify-center mb-3 shadow-sm"><i data-lucide="leaf" class="w-7 h-7"></i></div>
-                        <h4 class="font-display font-extrabold text-sm text-mdOnSurface leading-tight">Food & Agriculture</h4>
-                    </div>
-                    <div class="absolute inset-0 bg-[#E6F4EA] flex flex-col items-center justify-center p-4 opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 z-10">
-                        <h5 class="font-display font-black text-[10px] uppercase tracking-wider text-[#137333] mb-2 flex items-center gap-1"><i data-lucide="lightbulb" class="w-3 h-3"></i> Idea Sparks</h5>
-                        <ul class="text-xs text-[#064E3B] space-y-1 font-semibold text-left"><li>• Auto-Irrigation System</li><li>• Soil Moisture Monitor</li><li>• Crop Protection Alarm</li></ul>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-[28px] shadow-sm hover:shadow-md3-1 border border-[#E1E2EC] hover:border-yellow-400 transition-all duration-300 group flex flex-col items-center text-center cursor-default relative overflow-hidden min-h-[160px]">
-                    <div class="absolute inset-0 flex flex-col items-center justify-center transition-all duration-300 group-hover:opacity-0 group-hover:-translate-y-4 p-4">
-                        <div class="w-14 h-14 rounded-2xl bg-[#FEF7E0] text-[#F9AB00] flex items-center justify-center mb-3 shadow-sm"><i data-lucide="sun" class="w-7 h-7"></i></div>
-                        <h4 class="font-display font-extrabold text-sm text-mdOnSurface leading-tight">Renewable Energy</h4>
-                    </div>
-                    <div class="absolute inset-0 bg-[#FEF7E0] flex flex-col items-center justify-center p-4 opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 z-10">
-                        <h5 class="font-display font-black text-[10px] uppercase tracking-wider text-[#F9AB00] mb-2 flex items-center gap-1"><i data-lucide="lightbulb" class="w-3 h-3"></i> Idea Sparks</h5>
-                        <ul class="text-xs text-[#78350F] space-y-1 font-semibold text-left"><li>• Smart Solar Tracker</li><li>• Micro Wind Turbine</li><li>• Piezo Footsteps</li></ul>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-[28px] shadow-sm hover:shadow-md3-1 border border-[#E1E2EC] hover:border-red-400 transition-all duration-300 group flex flex-col items-center text-center cursor-default relative overflow-hidden min-h-[160px]">
-                    <div class="absolute inset-0 flex flex-col items-center justify-center transition-all duration-300 group-hover:opacity-0 group-hover:-translate-y-4 p-4">
-                        <div class="w-14 h-14 rounded-2xl bg-[#FCE8E6] text-[#D93025] flex items-center justify-center mb-3 shadow-sm"><i data-lucide="heart-pulse" class="w-7 h-7"></i></div>
-                        <h4 class="font-display font-extrabold text-sm text-mdOnSurface leading-tight">Health & Well-Being</h4>
-                    </div>
-                    <div class="absolute inset-0 bg-[#FCE8E6] flex flex-col items-center justify-center p-4 opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 z-10">
-                        <h5 class="font-display font-black text-[10px] uppercase tracking-wider text-[#D93025] mb-2 flex items-center gap-1"><i data-lucide="lightbulb" class="w-3 h-3"></i> Idea Sparks</h5>
-                        <ul class="text-xs text-[#7F1D1D] space-y-1 font-semibold text-left"><li>• Smart Pill Reminder</li><li>• Touchless Sanitizer</li><li>• Posture Corrector</li></ul>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-[28px] shadow-sm hover:shadow-md3-1 border border-[#E1E2EC] hover:border-orange-400 transition-all duration-300 group flex flex-col items-center text-center cursor-default relative overflow-hidden min-h-[160px]">
-                    <div class="absolute inset-0 flex flex-col items-center justify-center transition-all duration-300 group-hover:opacity-0 group-hover:-translate-y-4 p-4">
-                        <div class="w-14 h-14 rounded-2xl bg-[#FEEDE6] text-[#E65100] flex items-center justify-center mb-3 shadow-sm"><i data-lucide="shield-alert" class="w-7 h-7"></i></div>
-                        <h4 class="font-display font-extrabold text-sm text-mdOnSurface leading-tight">Resource & Disaster</h4>
-                    </div>
-                    <div class="absolute inset-0 bg-[#FEEDE6] flex flex-col items-center justify-center p-4 opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 z-10">
-                        <h5 class="font-display font-black text-[10px] uppercase tracking-wider text-[#E65100] mb-2 flex items-center gap-1"><i data-lucide="lightbulb" class="w-3 h-3"></i> Idea Sparks</h5>
-                        <ul class="text-xs text-[#7C2D12] space-y-1 font-semibold text-left"><li>• Earthquake Alert</li><li>• Flood Warning Sys</li><li>• LPG Leak Detector</li></ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div id="projects-section" class="scroll-mt-28">
-
-            <div id="content-minor" class="space-y-8 transition-all duration-300 opacity-100 transform translate-y-0">
-                <div class="bg-white rounded-[32px] p-6 sm:p-8 shadow-md3-1 border border-slate-100">
-                    <div class="flex items-center space-x-2 text-mdPrimary mb-4">
-                        <i data-lucide="book-open" class="w-5 h-5"></i>
-                        <span class="text-xs uppercase tracking-wider font-extrabold">Part 1: Pitch & Plan</span>
-                    </div>
-                    
-                    <h3 class="font-display text-xl sm:text-3xl font-extrabold text-mdOnSurface mb-4">
-                        Minor Projects <span class="text-mdPrimary font-semibold">(15 Marks Total)</span>
-                    </h3>
-                    
-                    <p class="text-base text-mdOnSurfaceVariant leading-relaxed mb-6 font-medium">
-                        Minor projects are exciting brainstorming tasks! You only need to pitch a super cool science or robotics idea. 
-                        <span class="block mt-4 p-4 rounded-2xl bg-[#D3E3FD]/50 border-l-4 border-mdPrimary text-sm text-mdOnPrimaryContainer font-bold leading-relaxed">
-                            🎉 No physical hardware building is needed yet! It is strictly a SOFTCOPY (PPT/PDF/DOCX) submission. You will design, plan, and detail your concept on slides.
-                        </span>
-                    </p>
-
-                    <div class="bg-mdBackground rounded-2xl p-6 border border-[#E1E2EC] mb-6">
-                        <h4 class="text-sm uppercase tracking-widest font-black text-mdPrimary mb-4 flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-mdSecondary inline-block"></span> Step-by-Step Submission Guide:
-                        </h4>
-                        <ul class="space-y-4 text-sm sm:text-base text-mdOnSurfaceVariant font-medium">
-                            <li class="flex items-start gap-3"><div class="bg-mdPrimary text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</div><span>Build your idea file using <strong class="text-mdOnSurface">PowerPoint (.PPT)</strong>, <strong class="text-mdOnSurface">PDF</strong>, or <strong class="text-mdOnSurface">Word (.DOCX)</strong> formats.</span></li>
-                            <li class="flex items-start gap-3"><div class="bg-mdPrimary text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</div><span>Fill up the easy submission Google Form linked directly in the header menu.</span></li>
-                            <li class="flex items-start gap-3"><div class="bg-mdPrimary text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</div><span>Upload your file directly inside the form <strong class="text-mdOnSurface">OR</strong> hand over a digital copy to your respected Robotics Teacher.</span></li>
-                        </ul>
-                    </div>
-
-                    <div class="border-t border-[#E1E2EC] pt-6">
-                        <h4 class="text-sm uppercase tracking-wider font-bold text-mdOnSurfaceVariant mb-4 flex items-center gap-1.5"><i data-lucide="award" class="w-4 h-4 text-mdPrimary"></i><span>🎒 Score Card Weightage</span></h4>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-                            <div class="bg-mdBackground p-4 rounded-2xl border border-slate-100"><span class="block text-2xl font-black text-mdPrimary">3M</span><span class="text-xs text-[#44474F] uppercase font-bold tracking-tight mt-1 block">Idea Concept</span></div>
-                            <div class="bg-mdBackground p-4 rounded-2xl border border-slate-100"><span class="block text-2xl font-black text-mdPrimary">6M</span><span class="text-xs text-[#44474F] uppercase font-bold tracking-tight mt-1 block">Circuit Flow</span></div>
-                            <div class="bg-mdBackground p-4 rounded-2xl border border-slate-100"><span class="block text-2xl font-black text-mdPrimary">3M</span><span class="text-xs text-[#44474F] uppercase font-bold tracking-tight mt-1 block">Teacher Viva</span></div>
-                            <div class="bg-mdBackground p-4 rounded-2xl border border-slate-100"><span class="block text-2xl font-black text-mdPrimary">3M</span><span class="text-xs text-[#44474F] uppercase font-bold tracking-tight mt-1 block">File Quality</span></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-                    <div class="bg-white rounded-[32px] p-6 sm:p-8 shadow-md3-1 border border-slate-100 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-4 pb-3 border-b border-[#E1E2EC]">
-                                <h3 class="text-sm font-bold uppercase text-mdOnSurfaceVariant tracking-wider flex items-center gap-1.5"><i data-lucide="layers" class="w-4 h-4 text-mdPrimary"></i><span>Slide Blueprint Requirements</span></h3>
-                                <span class="text-[10px] bg-red-500 text-white font-extrabold px-3 py-1 rounded-full border border-red-600 uppercase">Mandatory</span>
-                            </div>
-                            <p class="text-sm text-mdOnSurfaceVariant mb-4 font-semibold">Your softcopy slides must clearly include these five parameters:</p>
-                            <ul class="space-y-3.5 text-sm font-semibold">
-                                <li class="flex items-center gap-3 bg-mdBackground p-3 rounded-2xl border border-slate-100"><span class="w-6.5 h-6.5 rounded-lg bg-mdPrimaryContainer text-mdOnPrimaryContainer font-black text-xs flex items-center justify-center shrink-0">01</span><span class="text-mdOnSurface">Project Name 🏷️</span></li>
-                                <li class="flex items-center gap-3 bg-mdBackground p-3 rounded-2xl border border-slate-100"><span class="w-6.5 h-6.5 rounded-lg bg-mdPrimaryContainer text-mdOnPrimaryContainer font-black text-xs flex items-center justify-center shrink-0">02</span><span class="text-mdOnSurface">Problem Statement ❓</span></li>
-                                <li class="flex items-center gap-3 bg-mdBackground p-3 rounded-2xl border border-slate-100"><span class="w-6.5 h-6.5 rounded-lg bg-mdPrimaryContainer text-mdOnPrimaryContainer font-black text-xs flex items-center justify-center shrink-0">03</span><span class="text-mdOnSurface">Proposed Solution & Working 💡</span></li>
-                                <li class="flex items-center gap-3 bg-mdBackground p-3 rounded-2xl border border-slate-100"><span class="w-6.5 h-6.5 rounded-lg bg-mdPrimaryContainer text-mdOnPrimaryContainer font-black text-xs flex items-center justify-center shrink-0">04</span><span class="text-mdOnSurface">Required Items & Costing 🛠️</span></li>
-                                <li class="flex items-center gap-3 bg-mdBackground p-3 rounded-2xl border border-slate-100"><span class="w-6.5 h-6.5 rounded-lg bg-mdPrimaryContainer text-mdOnPrimaryContainer font-black text-xs flex items-center justify-center shrink-0">05</span><span class="text-mdOnSurface">Team Members with Class & Section 👥</span></li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-[32px] p-6 sm:p-8 shadow-md3-1 border-2 border-dashed border-[#D3E3FD] flex flex-col justify-between hover:shadow-md3-2 hover:border-mdPrimary transition-all duration-300">
-                        <div class="mb-6">
-                            <div class="flex items-center justify-between mb-4 pb-3 border-b border-[#E1E2EC]">
-                                <h4 class="font-display font-extrabold text-sm uppercase tracking-wider text-[#041E49] flex items-center gap-1.5"><i data-lucide="file-down" class="w-4.5 h-4.5 text-mdPrimary"></i><span>Download Slide Template</span></h4>
-                                <span class="text-xs bg-mdPrimary/10 text-mdPrimary font-extrabold px-3 py-1 rounded-full uppercase">PPTX File</span>
-                            </div>
-                            <p class="text-sm sm:text-base text-mdOnSurfaceVariant leading-relaxed font-semibold mb-4">Need help organizing your presentation? We have created a ready-to-use template with correct layouts to save you time.</p>
-                            <p class="text-xs text-slate-500 font-medium leading-relaxed">Simply click below, fill in the details about your project name, problem, solution, materials, and team, and save the file.</p>
-                        </div>
-                        <a href="https://ik.imagekit.io/brightonRobotics/Minor%20Project%20Template.pptx" target="_blank" class="bg-mdPrimaryContainer hover:bg-[#B9D3FC] text-mdOnPrimaryContainer rounded-full py-4 text-center text-sm font-black uppercase tracking-wider block transition-all flex items-center justify-center gap-2 shadow-sm">
-                            <i data-lucide="download" class="w-5 h-5"></i><span>Get Presentation Template (.PPTX)</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div id="content-major" class="space-y-8 hidden transition-all duration-300 opacity-0 transform translate-y-4">
-                <div class="bg-[#E9EEF6] border-2 border-mdPrimary/25 rounded-[32px] p-6 sm:p-8 shadow-md3-1 relative overflow-hidden">
-                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
-                        <div class="flex items-start space-x-4">
-                            <div class="p-3 bg-mdPrimary text-white rounded-2xl shadow-sm shrink-0"><i data-lucide="stars" class="w-6 h-6"></i></div>
-                            <div>
-                                <h3 class="font-display text-lg font-extrabold text-mdOnPrimaryContainer tracking-tight">🌟 The Golden Rule of Transition 🌟</h3>
-                                <p class="text-mdOnSurfaceVariant text-sm mt-1.5 max-w-2xl leading-relaxed font-semibold">To unlock Major Project status, you must keep the <strong class="text-mdPrimary underline">exact same idea</strong> you submitted in your Minor softcopy slides. Your primary goal is to turn those sketches into a real, working physical machine!</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center space-x-2 shrink-0 bg-white px-4 py-2 rounded-full border border-[#D3E3FD] text-xs font-bold text-mdPrimary">
-                            <span>Idea Slide</span><i data-lucide="arrow-right-circle" class="w-4 h-4 text-mdSecondary"></i><span class="text-mdSecondary">Real Robot</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-[32px] p-6 sm:p-8 shadow-md3-1 border border-slate-100 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center space-x-2 text-mdSecondary mb-4">
-                            <i data-lucide="toy-brick" class="w-5 h-5"></i><span class="text-xs uppercase tracking-wider font-extrabold">Part 2: Real-World Prototyping</span>
-                        </div>
-                        <h3 class="font-display text-xl sm:text-3xl font-extrabold text-mdOnSurface mb-4">Major Projects <span class="text-mdSecondary font-semibold">(20 Marks Total)</span></h3>
-                        <p class="text-base text-mdOnSurfaceVariant leading-relaxed mb-6 font-semibold">This is where the real fun begins! You will take the exact list of sensors and costing parameters outlined in your Minor proposal to construct your physical system. Solder modules, configure microcontroller code loops, calibrate variables, and wrap up your components neatly.</p>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 bg-mdBackground p-6 rounded-2xl border border-[#E1E2EC] mb-6 font-semibold text-sm">
-                            <div class="p-2"><span class="block text-xs uppercase text-mdSecondary font-extrabold mb-1">🎮 Teammates:</span><span class="text-xs text-[#44474F] leading-relaxed">Work with the exact same partners listed in your initial Minor softcopy submission.</span></div>
-                            <div class="p-2 border-t md:border-t-0 md:border-l border-[#E1E2EC]"><span class="block text-xs uppercase text-mdSecondary font-extrabold mb-1">📦 Lab Stock Desk:</span><span class="text-xs text-[#44474F] leading-relaxed">Reference your costing sheet to check out active microcontrollers and sensors from coordinates.</span></div>
-                            <div class="p-2 border-t md:border-t-0 md:border-l border-[#E1E2EC]"><span class="block text-xs uppercase text-mdSecondary font-extrabold mb-1">🔥 Final Deliverable:</span><span class="text-xs text-[#44474F] leading-relaxed">Present a completely functioning, cleanly integrated physical prototype with live diagnostics.</span></div>
-                        </div>
-                    </div>
-                    <div class="border-t border-[#E1E2EC] pt-6">
-                        <h4 class="text-sm uppercase tracking-wider font-bold text-mdOnSurfaceVariant mb-4 flex items-center gap-1.5"><i data-lucide="award" class="w-4 h-4 text-mdSecondary"></i><span>🎒 Score Card Weightage</span></h4>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                            <div class="bg-mdBackground p-3 rounded-2xl border border-slate-100"><span class="block text-lg font-black text-mdSecondary">4M</span><span class="text-[9px] text-[#44474F] uppercase font-bold tracking-tight">Problem Depth</span></div>
-                            <div class="bg-mdBackground p-3 rounded-2xl border border-slate-100"><span class="block text-lg font-black text-mdSecondary">6M</span><span class="text-[9px] text-[#44474F] uppercase font-bold tracking-tight">Hardware Build</span></div>
-                            <div class="bg-mdBackground p-3 rounded-2xl border border-slate-100"><span class="block text-lg font-black text-mdSecondary">4M</span><span class="text-[9px] text-[#44474F] uppercase font-bold tracking-tight">Calibrations</span></div>
-                            <div class="bg-mdBackground p-3 rounded-2xl border border-slate-100"><span class="block text-lg font-black text-mdSecondary">6M</span><span class="text-[9px] text-[#44474F] uppercase font-bold tracking-tight">Live Practical Demo</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="mt-16 border-t border-[#E1E2EC] pt-12">
-            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-[#041E49] text-center mb-3">Your 4-Step Lab Journey 🚀</h3>
-            <p class="text-mdOnSurfaceVariant text-xs sm:text-sm text-center max-w-xl mx-auto mb-10 font-semibold">Follow these clean checkpoints to complete your Brighton ATL Lab milestones with ease!</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="bg-white rounded-[24px] p-6 shadow-md3-1 hover:shadow-md3-2 transition-all relative">
-                    <span class="absolute -top-3 left-6 text-[11px] font-black text-white bg-mdPrimary px-3 py-1 rounded-full uppercase tracking-wider">Step 1</span>
-                    <div class="w-10 h-10 rounded-2xl bg-mdPrimaryContainer text-mdPrimary flex items-center justify-center mb-4 mt-2"><i data-lucide="edit-3" class="w-5 h-5"></i></div>
-                    <h4 class="font-display font-extrabold text-mdOnSurface mb-1.5 text-xs uppercase tracking-wide">Design & Plan</h4>
-                    <p class="text-xs text-[#44474F] leading-relaxed font-semibold">Gather all 5 core parameters inside your PPT/PDF slides for Minor entry.</p>
-                </div>
-                <div class="bg-white rounded-[24px] p-6 shadow-md3-1 hover:shadow-md3-2 transition-all relative">
-                    <span class="absolute -top-3 left-6 text-[11px] font-black text-white bg-mdPrimary px-3 py-1 rounded-full uppercase tracking-wider">Step 2</span>
-                    <div class="w-10 h-10 rounded-2xl bg-mdSecondaryContainer text-mdSecondary flex items-center justify-center mb-4 mt-2"><i data-lucide="upload-cloud" class="w-5 h-5"></i></div>
-                    <h4 class="font-display font-extrabold text-mdOnSurface mb-1.5 text-xs uppercase tracking-wide">Submit Softcopy</h4>
-                    <p class="text-xs text-[#44474F] leading-relaxed font-semibold">File your slides online using our student Google Form portal or present directly to the teacher.</p>
-                </div>
-                <div class="bg-white rounded-[24px] p-6 shadow-md3-1 hover:shadow-md3-2 transition-all relative">
-                    <span class="absolute -top-3 left-6 text-[11px] font-black text-white bg-mdPrimary px-3 py-1 rounded-full uppercase tracking-wider">Step 3</span>
-                    <div class="w-10 h-10 rounded-2xl bg-[#E9EEF6] text-mdPrimary flex items-center justify-center mb-4 mt-2"><i data-lucide="shuffle" class="w-5 h-5"></i></div>
-                    <h4 class="font-display font-extrabold text-mdOnSurface mb-1.5 text-xs uppercase tracking-wide">Keep The Idea</h4>
-                    <p class="text-xs text-[#44474F] leading-relaxed font-semibold">Transfer your slides framework directly into a physical components checklist. Keep teams exact!</p>
-                </div>
-                <div class="bg-white rounded-[24px] p-6 shadow-md3-1 hover:shadow-md3-2 transition-all relative">
-                    <span class="absolute -top-3 left-6 text-[11px] font-black text-white bg-mdPrimary px-3 py-1 rounded-full uppercase tracking-wider">Step 4</span>
-                    <div class="w-10 h-10 rounded-2xl bg-[#D1F2D9] text-emerald-700 flex items-center justify-center mb-4 mt-2"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
-                    <h4 class="font-display font-extrabold text-mdOnSurface mb-1.5 text-xs uppercase tracking-wide">Build Physical Model</h4>
-                    <p class="text-xs text-[#44474F] leading-relaxed font-semibold">Check out components from lab organizers, build your physical design, test code, and demo.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="mt-16 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-            <div class="md:col-span-6 lg:col-span-5 bg-white rounded-[32px] p-6 sm:p-8 shadow-md3-1 border border-slate-100">
-                <h3 class="text-base font-display font-extrabold uppercase text-mdOnSurface mb-3 flex items-center space-x-2 tracking-wide"><i data-lucide="clipboard-list" class="w-5 h-5 text-mdPrimary"></i><span>Tinkering Checklist</span></h3>
-                <p class="text-xs sm:text-sm text-mdOnSurfaceVariant mb-6 font-semibold">Keep track of your project journey progress parameters:</p>
-                <div class="space-y-4" id="checklist-container">
-                    <label class="flex items-start space-x-3.5 cursor-pointer group p-3.5 rounded-2xl border border-[#E1E2EC] hover:border-mdPrimary transition-all bg-[#F8F9FA]">
-                        <input type="checkbox" onchange="updateChecklistProgress()" class="mt-1 accent-mdPrimary rounded-md w-4 h-4 cursor-pointer">
-                        <div><span class="text-xs sm:text-sm font-bold text-mdOnSurface group-hover:text-mdPrimary transition-colors block uppercase">Idea Slides Prepared</span><p class="text-[10px] sm:text-xs text-slate-500 font-semibold mt-0.5">Your file incorporates all five required blueprint features.</p></div>
-                    </label>
-                    <label class="flex items-start space-x-3.5 cursor-pointer group p-3.5 rounded-2xl border border-[#E1E2EC] hover:border-mdPrimary transition-all bg-[#F8F9FA]">
-                        <input type="checkbox" onchange="updateChecklistProgress()" class="mt-1 accent-mdPrimary rounded-md w-4 h-4 cursor-pointer">
-                        <div><span class="text-xs sm:text-sm font-bold text-mdOnSurface group-hover:text-mdPrimary transition-colors block uppercase">Class & Section Tagged</span><p class="text-[10px] sm:text-xs text-slate-500 font-semibold mt-0.5">Verified all teammate registrations are cleanly labelled.</p></div>
-                    </label>
-                    <label class="flex items-start space-x-3.5 cursor-pointer group p-3.5 rounded-2xl border border-[#E1E2EC] hover:border-mdPrimary transition-all bg-[#F8F9FA]">
-                        <input type="checkbox" onchange="updateChecklistProgress()" class="mt-1 accent-mdPrimary rounded-md w-4 h-4 cursor-pointer">
-                        <div><span class="text-xs sm:text-sm font-bold text-mdOnSurface group-hover:text-mdPrimary transition-colors block uppercase">Slides Shared / Uploaded</span><p class="text-[10px] sm:text-xs text-slate-500 font-semibold mt-0.5">File uploaded inside Google Form or handed to your robotics teacher.</p></div>
-                    </label>
-                    <label class="flex items-start space-x-3.5 cursor-pointer group p-3 rounded-2xl border border-[#E1E2EC] hover:border-[#FF4A5A] transition-all bg-[#F8F9FA]">
-                        <input type="checkbox" onchange="updateChecklistProgress()" class="mt-1 accent-mdPrimary rounded-md w-4 h-4 cursor-pointer">
-                        <div><span class="text-xs font-bold text-mdOnSurface group-hover:text-mdPrimary transition-colors block uppercase">Same-Idea Transition Plan</span><p class="text-[10px] text-slate-500 font-semibold">Understood that the slides will evolve into physical hardware builds.</p></div>
-                    </label>
-                </div>
-                <div class="mt-6 pt-6 border-t border-[#E1E2EC]">
-                    <div class="flex justify-between items-center text-xs text-mdOnSurfaceVariant mb-2.5 font-bold"><span>YOUR PROGRESS</span><span id="checklist-percentage" class="font-extrabold text-mdPrimary">0%</span></div>
-                    <div class="w-full bg-[#E9EEF6] h-3.5 rounded-full overflow-hidden border border-[#D3E3FD]"><div id="checklist-progress-bar" class="bg-gradient-to-r from-mdPrimary to-mdSecondary h-full w-0 transition-all duration-300"></div></div>
-                </div>
-            </div>
-
-            <div class="md:col-span-6 lg:col-span-7 space-y-4">
-                <h3 class="text-base font-display font-extrabold uppercase text-mdOnSurface mb-6 flex items-center space-x-2 tracking-wide"><i data-lucide="help-circle" class="w-5 h-5 text-mdSecondary"></i><span>Tinkering FAQs</span></h3>
-                <div class="bg-white rounded-3xl border border-[#E1E2EC] overflow-hidden shadow-sm hover:shadow-md3-1 transition-all">
-                    <button onclick="toggleFaq(1)" class="w-full px-6 py-4 text-left flex items-center justify-between text-mdOnSurface hover:text-mdPrimary font-extrabold text-xs sm:text-sm uppercase tracking-wide focus:outline-none bg-[#F0F4F9]/30"><span>Do we need to buy or build physical hardware for Minor Projects?</span><i id="faq-icon-1" data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-300 text-mdSecondary"></i></button>
-                    <div id="faq-content-1" class="hidden px-6 pb-5 text-xs sm:text-sm text-mdOnSurfaceVariant leading-relaxed border-t border-slate-100 pt-3.5 font-semibold">Nope! Minor projects are strictly <strong class="text-mdOnSurface">softcopy-only submissions</strong> (PPT, PDF, or DOCX formats). You do not need to buy parts, design real boards, or wire components for this stage.</div>
-                </div>
-                <div class="bg-white rounded-3xl border border-[#E1E2EC] overflow-hidden shadow-sm hover:shadow-md3-1 transition-all">
-                    <button onclick="toggleFaq(2)" class="w-full px-6 py-4 text-left flex items-center justify-between text-mdOnSurface hover:text-mdPrimary font-extrabold text-xs sm:text-sm uppercase tracking-wide focus:outline-none bg-[#F0F4F9]/30"><span>Can we change our project idea from minor to major phase?</span><i id="faq-icon-2" data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-300 text-mdSecondary"></i></button>
-                    <div id="faq-content-2" class="hidden px-6 pb-5 text-xs sm:text-sm text-mdOnSurfaceVariant leading-relaxed border-t border-slate-100 pt-3.5 font-semibold">No, school guidelines state you must <strong class="text-mdOnSurface">transition with the exact same idea</strong>. Your Major Project is built from the conceptual slide blueprint you uploaded during your Minor project.</div>
-                </div>
-                <div class="bg-white rounded-3xl border border-[#E1E2EC] overflow-hidden shadow-sm hover:shadow-sm transition-all">
-                    <button onclick="toggleFaq(3)" class="w-full px-6 py-4 text-left flex items-center justify-between text-mdOnSurface hover:text-mdPrimary font-extrabold text-xs sm:text-sm uppercase tracking-wide focus:outline-none bg-[#F0F4F9]/30"><span>What specific parameters must our Idea Report contain?</span><i id="faq-icon-3" data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-300 text-mdSecondary"></i></button>
-                    <div id="faq-content-3" class="hidden px-6 pb-5 text-xs sm:text-sm text-mdOnSurfaceVariant leading-relaxed border-t border-slate-100 pt-3.5 font-semibold">Your file must include: <strong class="text-mdOnSurface">Project Name, Problem Statement, Solution, Working Principle, Required Items & Costing</strong>, and the <strong class="text-mdPrimary">Team Members' Names along with proper Class & Section details</strong>.</div>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <footer class="mt-24 border-t border-[#E1E2EC] bg-white py-12">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div>
-                <div class="flex items-center justify-center sm:justify-start space-x-2.5 text-mdPrimary mb-2">
-                    <div class="w-3 h-3 bg-mdSecondary rounded-full shadow-sm"></div>
-                    <span class="font-display font-black uppercase text-sm tracking-wider">Brighton Project Portal</span>
-                </div>
-                <p class="text-xs text-[#44474F] max-w-sm font-semibold">Supporting creative thinking, electronic logic assembly, and systems calibration structures in school labs.</p>
-            </div>
-            <div class="flex items-center space-x-4">
-                <a href="https://atlbrighton.netlify.app" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 border border-[#E1E2EC] bg-mdBackground text-[#041E49] text-xs font-bold uppercase tracking-wider rounded-2xl hover:bg-[#D3E3FD]/50 transition-all shadow-sm flex items-center gap-2">
-                    <i data-lucide="globe" class="w-4 h-4 text-mdPrimary"></i> Main Site
-                </a>
-                <a href="https://github.com" target="_blank" class="p-3 border border-[#E1E2EC] bg-mdBackground text-mdPrimary rounded-2xl hover:bg-[#D3E3FD]/50 transition-all shadow-sm"><i data-lucide="github" class="w-5 h-5"></i></a>
-            </div>
-        </div>
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-8 border-t border-slate-100 text-center text-[10px] text-slate-400 font-bold uppercase tracking-widest">
-            &copy; 2026 Brighton School Tinkering Labs. Distributed under open education guidelines.
-        </div>
-    </footer>
-
-    <!-- WhatsApp Floating Interactive Popup Widget (Glass-morphism Style) -->
-    <div id="whatsapp-popup" class="fixed bottom-6 right-6 z-50 max-w-sm w-[calc(100%-3rem)] sm:w-80 transform translate-y-32 opacity-0 transition-all duration-500 ease-out pointer-events-none">
-        <div class="p-5 rounded-2xl border border-slate-200 border-l-4 border-l-green-500 bg-white/80 backdrop-blur-xl shadow-2xl relative">
-            <button onclick="closeWhatsAppPopup()" class="absolute top-3 right-3 p-1.5 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors" aria-label="Close Popup">
-                <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-            <div class="flex items-start gap-3 mt-1">
-                <div class="relative shrink-0">
-                    <div class="w-11 h-11 rounded-full bg-green-50 text-green-600 flex items-center justify-center border border-green-200 shadow-sm">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 1.905 6.467L.18 23.834l5.518-1.446A11.95 11.95 0 0 0 11.944 24 12 12 0 0 0 24 12 12 12 0 0 0 11.944 0zM12 21.9A9.95 9.95 0 0 1 6.8 20.4l-.36-.21-3.66.96.98-3.56-.23-.37A9.9 9.9 0 0 1 2.1 12a9.9 9.9 0 0 1 9.9-9.9 9.9 9.9 0 0 1 9.9 9.9 9.9 9.9 0 0 1-9.9 9.9zm5.4-7.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3 0-.46.15-.61.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.08-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.12 3.23 5.12 4.53 2.12.92 2.87 1 3.92.83 1.17-.18 2.37-.97 2.7-1.9.32-.93.32-1.73.22-1.9-.1-.17-.37-.27-.67-.42z"/></svg>
-                    </div>
-                    <span class="absolute bottom-0 right-0 block h-3 w-3 rounded-full ring-2 ring-white bg-green-400">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                    </span>
-                </div>
-                <div class="space-y-1 text-left">
-                    <h4 class="font-display font-bold text-[#041E49] text-sm">Join our Community! 🚀</h4>
-                    <p class="text-xs text-mdOnSurfaceVariant leading-normal font-medium">Stay updated on lab projects, build schematics, and competition alerts!</p>
-                </div>
-            </div>
-            <div class="mt-4 flex justify-end gap-2 text-xs">
-                <button onclick="closeWhatsAppPopup()" class="px-3 py-2 rounded-xl text-slate-500 hover:bg-slate-100 transition-colors font-bold">Later</button>
-                <a href="https://whatsapp.com/channel/0029VbB0SO9Jpe8Z6wFijl2t" target="_blank" rel="noopener noreferrer" onclick="closeWhatsAppPopup()" class="px-4 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold flex items-center gap-1.5 shadow-md shadow-green-600/20 transition-all hover:-translate-y-0.5">
-                    Join Channel <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                </a>
-            </div>
-        </div>
+<section class="section guide" id="guide" aria-label="Project guide">
+  <div class="wrap">
+    <!-- The two big cards: Minor (red) and Major (blue) -->
+    <div class="pick" role="group" aria-label="Choose a project guide">
+      <button type="button" class="pick__c pick__c--minor" data-phase="minor"><span class="pick__n">1</span><span class="pick__b"><b>Minor Project</b><span>Your idea on slides</span></span><span class="pick__m"><b>15</b>marks</span><span class="pick__d"><span data-date="minor"></span><em data-left="minor"></em></span></button>
+      <button type="button" class="pick__c pick__c--major" data-phase="major"><span class="pick__n">2</span><span class="pick__b"><b>Major Project</b><span>Your working model</span></span><span class="pick__m"><b>20</b>marks</span><span class="pick__d"><span data-date="major"></span><em data-left="major"></em></span></button>
     </div>
 
-    <script>
-        lucide.createIcons();
+    <!-- ========== MINOR PROJECT GUIDE ========== -->
+    <div class="panel panel--minor" id="minor" data-panel="minor">
+      <div class="two">
+        <div class="lead">
+          <span class="kicker">Part 1 · Pitch and plan</span>
+          <h2 class="title">Minor Project</h2>
+          <p class="lede">Pitch a science or robotics idea that solves a real problem. You plan and explain it on slides.</p>
+          <p class="note"><b>No hardware needed yet.</b> This is a softcopy submission only: PPT, PDF or DOCX.</p>
+          <h3 class="h3">How to submit</h3>
+          <ol class="steps"><li><span>1</span><p>Make your idea file in <b>PowerPoint</b>, <b>PDF</b> or <b>Word</b>.</p></li><li><span>2</span><p>Fill in the submission <b>Google Form</b>.</p></li><li><span>3</span><p>Upload your file in the form, <b>or</b> give a digital copy to your Robotics Teacher.</p></li></ol>
+        </div>
+        <div class="card pad"><div class="score" role="group" aria-label="How the 15 marks are given"><div class="score__top"><h3 class="h3">How you are marked</h3><b>15<small>marks</small></b></div><div class="score__bar" aria-hidden="true"><i style="flex:3"></i><i style="flex:6"></i><i style="flex:3"></i><i style="flex:3"></i></div><ul><li><span class="score__m">3</span><span><b>Idea concept</b><small>The problem and your solution</small></span></li><li><span class="score__m">6</span><span><b>Circuit flow</b><small>How the parts connect and work</small></span></li><li><span class="score__m">3</span><span><b>Teacher viva</b><small>Explaining it in your own words</small></span></li><li><span class="score__m">3</span><span><b>File quality</b><small>Clear, complete slides</small></span></li></ul></div></div>
+      </div>
+      <!-- Big submit box -->
+      <div class="submit"><div><h3>Ready? Submit your slides</h3><p>This opens the Google Form. Keep your PPT, PDF or Word file ready.</p><p class="submit__d">Last date: <b data-date="minor"></b> <em data-left="minor"></em></p></div><a class="btn btn--white btn--xl" href="https://forms.gle/HEARuai8QR7AovJc6" data-form target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg> Submit Minor Project</a></div>
+      <div class="two two--even">
+        <div class="card pad"><div class="ch"><h3 class="h3">Your slides must include</h3><span class="chip chip--red">Mandatory</span></div>
+          <ol class="must"><li>Project name</li><li>Problem statement</li><li>Proposed solution and how it works</li><li>Required items and costing</li><li>Team members with class and section</li></ol></div>
+        <div class="band tpl"><span class="kicker"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg> PPTX file</span><h3>Start from the template</h3><p>The layout is ready. Add your project name, problem, solution, materials and team, then save the file.</p><div><a class="btn btn--white" href="https://ik.imagekit.io/brightonRobotics/Minor%20Project%20Template.pptx" data-template target="_blank" rel="noopener noreferrer">Get the slide template <svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></div></div>
+      </div>
+    </div>
 
-        const minorDeadline = new Date("September 4, 2026 23:59:59").getTime();
-        const majorDeadline = new Date("January 9, 2027 23:59:59").getTime();
-        let currentTargetDate = minorDeadline;
-        let activeTab = 'minor';
+    <!-- ========== MAJOR PROJECT GUIDE ========== -->
+    <div class="panel panel--major" id="major" data-panel="major">
+      <div class="band rule1"><div><span class="kicker">The golden rule</span><h2>Keep the same idea</h2><p>Your Major Project must use the exact idea you submitted in your Minor slides. Now turn those sketches into a real working machine.</p></div><div class="flow" aria-hidden="true"><span>Idea slides</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span class="on">Real robot</span></div></div>
+      <div class="two">
+        <div class="lead">
+          <span class="kicker">Part 2 · Real-world prototype</span>
+          <h2 class="title">Major Project</h2>
+          <p class="lede">Build the system from your Minor proposal with the sensors and parts you listed. Wire or solder the modules, write the code, calibrate it and finish it neatly.</p>
+          <ul class="facts">
+            <li><span class="ico-tile"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span><p><b>Same team</b>Work with the partners named in your Minor submission.</p></li>
+            <li><span class="ico-tile ico-tile--purple"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg></span><p><b>Lab stock desk</b>Bring your costing sheet to collect microcontrollers and sensors.</p></li>
+            <li><span class="ico-tile ico-tile--green"><svg class="i" aria-hidden="true"><use href="#i-cpu"/></svg></span><p><b>What to present</b>A complete, working prototype that you can demonstrate live.</p></li>
+          </ul>
+          <div class="hero__cta"><a class="btn btn--primary" href="https://atlbrighton.netlify.app/repository.html" target="_blank" rel="noopener noreferrer">See example builds <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+        </div>
+        <div class="card pad"><div class="score" role="group" aria-label="How the 20 marks are given"><div class="score__top"><h3 class="h3">How you are marked</h3><b>20<small>marks</small></b></div><div class="score__bar" aria-hidden="true"><i style="flex:4"></i><i style="flex:6"></i><i style="flex:4"></i><i style="flex:6"></i></div><ul><li><span class="score__m">4</span><span><b>Problem depth</b><small>How well you understand the problem</small></span></li><li><span class="score__m">6</span><span><b>Hardware build</b><small>A neat, solid working model</small></span></li><li><span class="score__m">4</span><span><b>Calibration</b><small>Sensors and values tuned to work</small></span></li><li><span class="score__m">6</span><span><b>Live practical demo</b><small>Showing it working in the lab</small></span></li></ul></div></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        function switchTab(tab) {
-            activeTab = tab;
-            const btnMinor = document.getElementById('tab-btn-minor');
-            const btnMajor = document.getElementById('tab-btn-major');
-            const contentMinor = document.getElementById('content-minor');
-            const contentMajor = document.getElementById('content-major');
-            const countdownTitle = document.getElementById('countdown-title');
-            const badgeDeadlineText = document.getElementById('badge-deadline-text');
-            const heroBanner = document.getElementById('hero-banner');
-            const heroDeadlineBadge = document.getElementById('hero-deadline-badge');
+<section class="section alt" id="themes">
+  <div class="wrap">
+    <div class="intro"><span class="kicker">Choose your problem</span><h2 class="title">Six innovation themes</h2><p class="lede">Your Minor and Major projects must tackle a real-world problem. Pick one of these official areas. The ideas are only there to get you started.</p></div>
+    <div class="themes">
+        <article class="card theme">
+          <span class="ico-tile"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span>
+          <h3>SDG Goals</h3>
+          <ul><li>Clean Water Filter</li><li>Smart Waste Bin <a href="https://atlbrighton.netlify.app/repository.html#repository/dustbin" target="_blank" rel="noopener noreferrer" aria-label="See a similar build to Smart Waste Bin">Similar build <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li>Eco Solar Lamp</li></ul>
+        </article>
+        <article class="card theme">
+          <span class="ico-tile ico-tile--purple"><svg class="i" aria-hidden="true"><use href="#i-bot"/></svg></span>
+          <h3>Robotics, AI &amp; ML</h3>
+          <ul><li>Voice-Controlled Bot</li><li>Gesture Robotic Arm</li><li>Smart Object Sorter <a href="https://atlbrighton.netlify.app/repository.html#repository/sorter" target="_blank" rel="noopener noreferrer" aria-label="See a similar build to Smart Object Sorter">Similar build <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li></ul>
+        </article>
+        <article class="card theme">
+          <span class="ico-tile ico-tile--green"><svg class="i" aria-hidden="true"><use href="#i-leaf"/></svg></span>
+          <h3>Food &amp; Agriculture</h3>
+          <ul><li>Auto-Irrigation System <a href="https://atlbrighton.netlify.app/repository.html#repository/irrigation" target="_blank" rel="noopener noreferrer" aria-label="See a similar build to Auto-Irrigation System">Similar build <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li>Soil Moisture Monitor <a href="https://atlbrighton.netlify.app/repository.html#repository/plantcheck" target="_blank" rel="noopener noreferrer" aria-label="See a similar build to Soil Moisture Monitor">Similar build <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li>Crop Protection Alarm</li></ul>
+        </article>
+        <article class="card theme">
+          <span class="ico-tile ico-tile--gold"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></span>
+          <h3>Renewable Energy</h3>
+          <ul><li>Smart Solar Tracker <a href="https://atlbrighton.netlify.app/repository.html#repository/suntracker" target="_blank" rel="noopener noreferrer" aria-label="See a similar build to Smart Solar Tracker">Similar build <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li>Micro Wind Turbine</li><li>Piezo Footsteps</li></ul>
+        </article>
+        <article class="card theme">
+          <span class="ico-tile ico-tile--red"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></span>
+          <h3>Health &amp; Well-Being</h3>
+          <ul><li>Smart Pill Reminder <a href="https://atlbrighton.netlify.app/repository.html#repository/medbox" target="_blank" rel="noopener noreferrer" aria-label="See a similar build to Smart Pill Reminder">Similar build <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li>Touchless Sanitizer</li><li>Posture Corrector</li></ul>
+        </article>
+        <article class="card theme">
+          <span class="ico-tile ico-tile--orange"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span>
+          <h3>Resource &amp; Disaster</h3>
+          <ul><li>Earthquake Alert</li><li>Flood Warning System</li><li>LPG Leak Detector <a href="https://atlbrighton.netlify.app/repository.html#repository/gasalarm" target="_blank" rel="noopener noreferrer" aria-label="See a similar build to LPG Leak Detector">Similar build <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li></ul>
+        </article>
+    </div>
+  </div>
+</section>
 
-            if (tab === 'minor') {
-                currentTargetDate = minorDeadline;
-                btnMinor.className = "flex-1 sm:flex-initial py-2.5 px-5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center space-x-2 bg-mdPrimary text-white shadow-md3-1";
-                btnMajor.className = "flex-1 sm:flex-initial py-2.5 px-5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center space-x-2 text-mdOnSurfaceVariant hover:bg-[#D3E3FD]/50";
-                countdownTitle.innerText = "⏳ Minor Submission Countdown";
-                badgeDeadlineText.innerText = "Minor Deadline: 4th Sept 2026";
-                heroBanner.className = "bg-mdPrimaryContainer text-mdOnPrimaryContainer rounded-[32px] p-6 sm:p-10 shadow-md3-1 mb-10 relative overflow-hidden border border-white/20 transition-all duration-300";
-                heroDeadlineBadge.className = "inline-flex items-center gap-2.5 px-6 py-2 rounded-2xl text-sm sm:text-base font-black bg-mdSecondary text-white shadow-md3-2 border border-white/40 animate-pulse";
-                contentMinor.classList.remove('hidden');
-                setTimeout(() => { contentMinor.classList.remove('opacity-0', 'translate-y-4'); contentMinor.classList.add('opacity-100', 'translate-y-0'); }, 10);
-                contentMajor.classList.add('opacity-0', 'translate-y-4'); contentMajor.classList.remove('opacity-100', 'translate-y-0');
-                setTimeout(() => contentMajor.classList.add('hidden'), 150);
-            } else {
-                currentTargetDate = majorDeadline;
-                btnMajor.className = "flex-1 sm:flex-initial py-2.5 px-5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center space-x-2 bg-mdPrimary text-white shadow-md3-1";
-                btnMinor.className = "flex-1 sm:flex-initial py-2.5 px-5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center space-x-2 text-mdOnSurfaceVariant hover:bg-[#D3E3FD]/50";
-                countdownTitle.innerText = "🚀 Major Submission Countdown";
-                badgeDeadlineText.innerText = "Major Deadline: 9th Jan 2027";
-                heroBanner.className = "bg-mdSecondaryContainer text-mdOnSecondaryContainer rounded-[32px] p-6 sm:p-10 shadow-md3-1 mb-10 relative overflow-hidden border border-white/20 transition-all duration-300";
-                heroDeadlineBadge.className = "inline-flex items-center gap-2.5 px-6 py-2 rounded-2xl text-sm sm:text-base font-black bg-mdPrimary text-white shadow-md3-2 border border-white/40 animate-pulse";
-                contentMajor.classList.remove('hidden');
-                setTimeout(() => { contentMajor.classList.remove('opacity-0', 'translate-y-4'); contentMajor.classList.add('opacity-100', 'translate-y-0'); }, 10);
-                contentMinor.classList.add('opacity-0', 'translate-y-4'); contentMinor.classList.remove('opacity-100', 'translate-y-0');
-                setTimeout(() => contentMinor.classList.add('hidden'), 150);
-            }
-            updateCountdown();
-        }
+<section class="section" id="journey">
+  <div class="wrap">
+    <div class="sec-head"><h2>Your 4-step lab journey</h2></div>
+    <ol class="path">
+      <li><span>1</span><h3>Design and plan</h3><p>Put all five required points into your Minor slides.</p></li>
+      <li><span>2</span><h3>Submit the softcopy</h3><p>Use the Google Form, or give the file to your teacher.</p></li>
+      <li><span>3</span><h3>Keep the idea</h3><p>Turn your slides into a parts list. Keep the same team.</p></li>
+      <li><span>4</span><h3>Build the model</h3><p>Collect parts from the lab, build, test your code and demo it.</p></li>
+    </ol>
+  </div>
+</section>
 
-        function updateCountdown() {
-            const difference = currentTargetDate - new Date().getTime();
-            if (difference < 0) {
-                ['days', 'hours', 'minutes', 'seconds'].forEach(id => document.getElementById(id).innerText = "00");
-                return;
-            }
-            document.getElementById("days").innerText = String(Math.floor(difference / 86400000)).padStart(2, '0');
-            document.getElementById("hours").innerText = String(Math.floor((difference % 86400000) / 3600000)).padStart(2, '0');
-            document.getElementById("minutes").innerText = String(Math.floor((difference % 3600000) / 60000)).padStart(2, '0');
-            const secondsLabel = document.getElementById("seconds");
-            secondsLabel.innerText = String(Math.floor((difference % 60000) / 1000)).padStart(2, '0');
-            secondsLabel.className = `block text-xl sm:text-2xl font-black ${activeTab === 'minor' ? 'text-mdSecondary' : 'text-mdPrimary'}`;
-        }
+<section class="section alt">
+  <div class="wrap two two--even">
+    <div id="checklist">
+      <div class="sec-head"><h2>Tinkering checklist</h2></div>
+      <div class="card pad">
+        <div class="prog"><span>Your progress</span><b id="pct">0%</b></div><div class="bar" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i></i></div>
+        <div class="checks" id="checks">
+          <label><input type="checkbox"><span><b>Idea slides prepared</b>The file has all five required points.</span></label>
+          <label><input type="checkbox"><span><b>Class and section added</b>Every teammate is listed correctly.</span></label>
+          <label><input type="checkbox"><span><b>Slides shared or uploaded</b>Sent in the Google Form or given to the teacher.</span></label>
+          <label><input type="checkbox"><span><b>Same idea for Major</b>We know these slides become our hardware build.</span></label>
+        </div>
+        <p class="saved">Your ticks are saved in this browser only.</p>
+      </div>
+    </div>
+    <div id="faq">
+      <div class="sec-head"><h2>FAQs</h2></div>
+      <div class="faqs">
+        <details class="card" open><summary>Do we need to buy or build hardware for the Minor Project?</summary><p>No. Minor projects are softcopy only (PPT, PDF or DOCX). You do not need to buy parts, design boards or wire anything at this stage.</p></details>
+        <details class="card"><summary>Can we change our idea between Minor and Major?</summary><p>No. School guidelines say you must continue with the exact same idea. Your Major Project is built from the slides you submitted for Minor.</p></details>
+        <details class="card"><summary>What must our idea report contain?</summary><p>Project name, problem statement, solution, working principle, required items and costing, and the names of all team members with class and section.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
 
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div><a href="#top" class="brand"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1D3FE0"/><rect x="14" y="22" width="36" height="28" rx="8" fill="#fff"/><circle cx="25" cy="36" r="4.5" fill="#1D3FE0"/><circle cx="39" cy="36" r="4.5" fill="#1D3FE0"/><path d="M32 22v-8" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="12" r="4" fill="#CFFB2D"/></svg><span>Brighton <b>Projects</b></span></a><p>The student project portal of the Atal Tinkering Lab, Brighton International School, Raipur, Chhattisgarh.</p></div>
+      <div><h4>Projects</h4><ul><li><a href="#minor">Minor Project</a></li><li><a href="#major">Major Project</a></li><li><a href="#themes">Themes</a></li><li><a href="https://forms.gle/HEARuai8QR7AovJc6" data-form target="_blank" rel="noopener noreferrer">Submit Minor Project</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul><li><a href="https://atlbrighton.netlify.app" target="_blank" rel="noopener noreferrer">Main website</a></li><li><a href="https://atlbrighton.netlify.app/repository.html" target="_blank" rel="noopener noreferrer">Project Repository</a></li><li><a href="https://atlbrighton.netlify.app/#learn" target="_blank" rel="noopener noreferrer">Learning Center</a></li><li><a href="https://whatsapp.com/channel/0029VbB0SO9Jpe8Z6wFijl2t" target="_blank" rel="noopener noreferrer">WhatsApp channel</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>© <span id="year"></span> Brighton International School Robotics Lab.</span><span>Tinker · Code · Create</span></div>
+  </div>
+</footer>
 
-        function updateChecklistProgress() {
-            const checkboxes = document.querySelectorAll('#checklist-container input[type="checkbox"]');
-            const pct = Math.round((Array.from(checkboxes).filter(cb => cb.checked).length / checkboxes.length) * 100);
-            document.getElementById('checklist-percentage').innerText = pct + "%";
-            document.getElementById('checklist-progress-bar').style.width = pct + "%";
-        }
+<div class="dock" id="dock"><a class="btn btn--red btn--xl" href="https://forms.gle/HEARuai8QR7AovJc6" data-form target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg> Submit Minor Project</a></div>
 
-        function toggleFaq(id) {
-            const content = document.getElementById('faq-content-' + id), icon = document.getElementById('faq-icon-' + id);
-            content.classList.toggle('hidden');
-            icon.style.transform = content.classList.contains('hidden') ? "rotate(0deg)" : "rotate(180deg)";
-        }
+<aside class="toast" id="toast" role="dialog" aria-label="Join our WhatsApp channel">
+  <button class="toast__x" type="button" id="toastX" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <div class="toast__row">
+    <span class="toast__ico"><svg class="i" style="width:22px;height:22px" aria-hidden="true"><use href="#i-wa"/></svg></span>
+    <div><h4>Join our community</h4><p>Stay updated on lab projects, build schematics and competition alerts.</p></div>
+  </div>
+  <div class="toast__act">
+    <button class="btn btn--ghost btn--sm" type="button" id="toastLater">Later</button>
+    <a class="btn btn--wa btn--sm" id="toastGo" href="https://whatsapp.com/channel/0029VbB0SO9Jpe8Z6wFijl2t" target="_blank" rel="noopener noreferrer">Join Channel <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+</aside>
 
-        // WhatsApp Popup Widget Logic
-        function getWaPopupDismissedState() {
-            try { return localStorage.getItem('dismissed_wa_popup') === 'true'; } 
-            catch (e) { return false; }
-        }
+<script>
+(function(){
+/* Dates and links come from the PORTAL block at the top of this file. Change them there, not here. */
+function dl(name,day){if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(day)||isNaN(new Date(day+"T12:00:00+05:30")))return{name:name,date:"",text:"Date coming soon"};return{name:name,date:day+"T23:59:59+05:30",text:new Date(day+"T12:00:00+05:30").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Kolkata"})}}
+var DEADLINES={minor:dl("Minor Project",PORTAL.minorDate),major:dl("Major Project",PORTAL.majorDate)};
+var $=function(q,r){return(r||document).querySelector(q)},$$=function(q){return[].slice.call(document.querySelectorAll(q))};
+$$("[data-form]").forEach(function(a){a.href=PORTAL.minorForm});$$("[data-template]").forEach(function(a){a.href=PORTAL.slideTemplate});
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 
-        function setWaPopupDismissedState() {
-            try { localStorage.setItem('dismissed_wa_popup', 'true'); } 
-            catch (e) { console.warn("Storage is blocked. Cannot save dismissed state.", e); }
-        }
+/* write the dates and "days left" on the page */
+$$("[data-date]").forEach(function(x){x.textContent=DEADLINES[x.dataset.date].text});
+function left(){$$("[data-left]").forEach(function(x){var t=new Date(DEADLINES[x.dataset.left].date)-Date.now(),d=Math.floor(t/864e5);x.textContent=isNaN(t)?"":t<=0?"Date passed":d<1?"Last day":d+(d===1?" day left":" days left");x.hidden=isNaN(t);x.className=t<=0?"past":""})}
+left();setInterval(left,60000);
 
-        function showWhatsAppPopup() {
-            const popup = document.getElementById('whatsapp-popup');
-            if (popup && !getWaPopupDismissedState()) {
-                popup.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
-                popup.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
-            }
-        }
+/* ---------- Minor / Major ---------- */
+var phase;
+function setPhase(p){
+  phase=p;
+  $$("[data-phase]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.phase===p)});
+  $$("[data-panel]").forEach(function(x){x.hidden=x.dataset.panel!==p});
+  $("#dueLabel").textContent=DEADLINES[p].name+" deadline";$("#dueDate").textContent=DEADLINES[p].text;
+  var c=$("#ctaMain");c.href="#"+p;c.firstChild.nodeValue=DEADLINES[p].name+" guide ";
+  tick();
+}
+function two(n){return(n<10?"0":"")+n}
+function tick(){
+  var d=new Date(DEADLINES[phase].date)-Date.now(),done=d<=0;
+  $("#over").hidden=!done;$("#count").hidden=done||isNaN(d);if(done||isNaN(d))return;
+  $("#cd").textContent=two(Math.floor(d/864e5));$("#ch").textContent=two(Math.floor(d/36e5)%24);$("#cm").textContent=two(Math.floor(d/6e4)%60);$("#cs").textContent=two(Math.floor(d/1e3)%60);
+}
+$$("[data-phase]").forEach(function(b){b.addEventListener("click",function(){setPhase(b.dataset.phase)})});
+/* links such as #major open the right guide, then scroll to it */
+function go(first){var h=location.hash.slice(1);closeMenu();if(h==="minor"||h==="major"){setPhase(h);var smooth=!first&&!matchMedia("(prefers-reduced-motion: reduce)").matches;$(".pick").scrollIntoView({behavior:smooth?"smooth":"auto"})}}
+document.addEventListener("click",function(e){var a=e.target.closest('a[href="#minor"],a[href="#major"]');if(!a)return;e.preventDefault();if(location.hash===a.getAttribute("href"))go();else{history.pushState(null,"",a.getAttribute("href"));go()}});
+window.addEventListener("load",function(){if(/^#(minor|major)$/.test(location.hash))setTimeout(function(){go(true)},60)});
+window.addEventListener("hashchange",function(){go()});window.addEventListener("popstate",function(){go()});
 
-        function closeWhatsAppPopup() {
-            const popup = document.getElementById('whatsapp-popup');
-            if (popup) {
-                popup.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
-                popup.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
-                setWaPopupDismissedState();
-            }
-        }
+/* ---------- menu and theme ---------- */
+var sheet=$("#sheet"),mb=$("#menuBtn");
+function closeMenu(){sheet.classList.remove("is-open");mb.setAttribute("aria-expanded","false");mb.setAttribute("aria-label","Open menu");$("use",mb).setAttribute("href","#i-menu");document.body.style.overflow=""}
+mb.addEventListener("click",function(){var o=!sheet.classList.contains("is-open");if(!o)return closeMenu();sheet.classList.add("is-open");mb.setAttribute("aria-expanded","true");mb.setAttribute("aria-label","Close menu");$("use",mb).setAttribute("href","#i-x");document.body.style.overflow="hidden"});
+sheet.addEventListener("click",function(e){if(e.target.closest("a"))closeMenu()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeMenu();toast.classList.remove("is-on")}});
+window.addEventListener("resize",function(){if(innerWidth>=980&&sheet.classList.contains("is-open"))closeMenu()});
+var tb=$("#themeBtn");
+function paint(){var d=document.documentElement.classList.contains("dark");tb.setAttribute("aria-label",d?"Switch to light theme":"Switch to dark theme");$("use",tb).setAttribute("href",d?"#i-sun":"#i-moon");$('meta[name="theme-color"]').content=d?"#070B14":"#F5F2EB"}
+tb.addEventListener("click",function(){store("theme",document.documentElement.classList.toggle("dark")?"dark":"light");paint()});paint();
 
-        // Slide in WhatsApp popup after 3 seconds
-        setTimeout(showWhatsAppPopup, 3000);
-    </script>
+/* ---------- checklist (remembered in this browser) ---------- */
+var boxes=$$("#checks input"),saved=(store("portal_checks")||"").split("");
+boxes.forEach(function(b,i){b.checked=saved[i]==="1";b.addEventListener("change",progress)});
+function progress(e){var n=boxes.filter(function(b){return b.checked}).length,p=Math.round(n/boxes.length*100);$("#pct").textContent=p+"%";$("#bar").setAttribute("aria-valuenow",p);$("#bar i").style.width=p+"%";if(e)store("portal_checks",boxes.map(function(b){return b.checked?1:0}).join(""))}
+progress();
+
+/* ---------- WhatsApp invite (once) ---------- */
+var toast=$("#toast");
+function dismiss(){toast.classList.remove("is-on");store("wa_popup_v2","1")}
+["#toastX","#toastLater","#toastGo"].forEach(function(q){$(q).addEventListener("click",dismiss)});
+if(!store("wa_popup_v2"))setTimeout(function(){toast.classList.add("is-on")},3000);
+
+/* phones: a fixed submit button appears once the first one has scrolled away */
+if("IntersectionObserver"in window)new IntersectionObserver(function(e){$("#dock").classList.toggle("is-on",!e[0].isIntersecting)}).observe($(".hero__cta"));
+
+$("#year").textContent=new Date().getFullYear();
+/* open on whichever deadline comes next */
+setPhase(new Date(DEADLINES.minor.date)>Date.now()?"minor":"major");
+setInterval(tick,1000);go(true);
+})();
+</script>
 </body>
 </html>
